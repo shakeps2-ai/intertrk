@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intertrank - Premium Vídeo Telemetria & Rastreamento</title>
+    
+    <!-- OTIMIZAÇÃO SEO & OPEN GRAPH -->
+    <meta name="description" content="Premium Vídeo Telemetria & Rastreamento para frotas. Controle total e segurança inabalável com hardware de nível militar.">
+    <meta name="keywords" content="telemetria, rastreamento veicular, videotelemetria, gestão de frotas, segurança logística, MDVR">
+    <meta property="og:title" content="Intertrank - Premium Vídeo Telemetria & Rastreamento">
+    <meta property="og:description" content="Controle total e segurança inabalável com vídeo telemetria de alta precisão para frotas e ativos estratégicos.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://intertrank.com.br">
+    
+    <!-- OTIMIZAÇÃO: Pré-ligação a domínios externos para carregar scripts mais rápido -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    
+    <!-- FAVICON -->
+    <link id="favicon-link" rel="icon" type="image/png" href="src/logo.png">
+    
+    <!-- Bibliotecas Essenciais via HTTPS Seguro -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" defer></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- Configuração do Tailwind -->
+    <script>
+          tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#003B5C',
+                        orange: '#F58220',
+                        deepNavy: '#001D2E',
+                    },
+                    animation: {
+                        'slow-zoom': 'slow-zoom 30s linear infinite alternate',
+                        'fade-in': 'fade-in 0.6s ease-out forwards',
+                        'slide-up': 'slide-up 0.5s ease-out forwards',
+                        'scale-in': 'scale-in 0.3s ease-out forwards',
+                        'marquee': 'marquee 40s linear infinite', 
+                        'progress': 'progress 1.5s ease-in-out infinite',
+                        'ping-slow': 'ping 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        'scale-in': {
+                            '0%': { opacity: 0, transform: 'scale(0.95)' },
+                            '100%': { opacity: 1, transform: 'scale(1)' },
+                        },
+                        'progress': {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(200%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Otimizações de GPU: will-change prepara o navegador para animações pesadas */
+        @keyframes slow-zoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+        @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slide-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        html { scroll-behavior: smooth; }
+        body { 
+            letter-spacing: -0.015em; 
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #001D2E; }
+        /* Suporte ao Modo Escuro para a barra de scroll */
+        html.dark ::-webkit-scrollbar-track { background: #070b14; }
+        ::-webkit-scrollbar-thumb { background: #F58220; border-radius: 4px; }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            will-change: backdrop-filter; 
+        }
+        
+        /* Glass Nav Escura */
+        html.dark .glass-nav {
+            background: rgba(10, 15, 24, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(90deg, rgba(0,29,46,1) 0%, rgba(0,29,46,0.8) 50%, rgba(0,29,46,0) 100%);
+        }
+        html.dark .hero-gradient {
+            background: linear-gradient(90deg, rgba(7,11,20,1) 0%, rgba(7,11,20,0.85) 50%, rgba(7,11,20,0) 100%);
+        }
+
+        .play-button-ring {
+            box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 25px rgba(245, 130, 32, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 130, 32, 0); }
+        }
+
+        .no-scroll { overflow: hidden !important; height: 100vh; }
+        .premium-menu {
+            background: linear-gradient(135deg, rgba(0, 59, 92, 0.98) 0%, rgba(0, 29, 46, 1) 100%);
+            backdrop-filter: blur(25px);
+        }
+        html.dark .premium-menu {
+            background: linear-gradient(135deg, rgba(7, 11, 20, 0.98) 0%, rgba(0, 18, 29, 1) 100%);
+        }
+        
+        .gallery-overlay { transition: all 0.4s ease; opacity: 0; }
+        .group:hover .gallery-overlay { opacity: 1; }
+        
+        .prose p { margin-bottom: 1rem; text-align: justify; font-size: 0.95rem; line-height: 1.6; }
+        .prose strong { color: #003B5C; }
+        html.dark .prose strong { color: #F58220; }
+
+        .tech-metrics-card {
+            background: linear-gradient(145deg, rgba(0, 59, 92, 0.98) 0%, rgba(0, 29, 46, 1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+        }
+        html.dark .tech-metrics-card {
+            background: linear-gradient(145deg, rgba(15, 22, 35, 0.98) 0%, rgba(7, 11, 20, 1) 100%);
+        }
+
+        /* FAQ Accordion Styles */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0, 1, 0, 1);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            transition: all 0.4s cubic-bezier(1, 0, 1, 0);
+            padding-top: 1rem;
+        }
+
+        /* Otimização visual do letreiro */
+        .animate-marquee {
+            will-change: transform;
+            display: flex;
+            width: fit-content;
+        }
+
+        /* Estilos adicionais para o Player de Vídeo Customizado */
+        video::-webkit-media-controls-panel {
+            background-image: linear-gradient(transparent, rgba(0, 59, 92, 0.9)) !important;
+        }
+        html.dark video::-webkit-media-controls-panel {
+            background-image: linear-gradient(transparent, rgba(7, 11, 20, 0.9)) !important;
+        }
+
+        /* ==========================================
+         * EFEITOS PREMIUM ADICIONADOS
+         * ========================================== */
+         
+        /* Efeito de Gradiente de Texto Animado */
+        @keyframes bg-pan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .text-gradient-premium {
+            background: linear-gradient(to right, #F58220, #FFC371, #F58220);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: bg-pan 3s linear infinite;
+        }
+
+        /* Efeito Brilho Espelho / Shine no Logo */
+        @keyframes shine-anim {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .logo-shine-text-navy {
+            background: linear-gradient(120deg, #003B5C 40%, #68B9E8 50%, #003B5C 60%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine-anim 3.5s linear infinite;
+            display: inline-block;
+        }
+        html.dark .logo-shine-text-navy {
+            background: linear-gradient(120deg, #FFFFFF 40%, #A0D8F1 50%, #FFFFFF 60%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        
+        .logo-shine-text-orange {
+            background: linear-gradient(120deg, #F58220 40%, #FFD6B3 50%, #F58220 60%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine-anim 3.5s linear infinite;
+            display: inline-block;
+        }
+        .footer-shine-text-white {
+            background: linear-gradient(120deg, #FFFFFF 40%, #A0D8F1 50%, #FFFFFF 60%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine-anim 3.5s linear infinite;
+            display: inline-block;
+        }
+
+        /* Efeito Shine em Botões */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-20deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* Efeito Pulsante Premium para a Tabela de Planos VIP */
+        @keyframes glow-pulse {
+            0% { box-shadow: 0 0 20px -5px rgba(245, 130, 32, 0.4), 0 0 0 0 rgba(245, 130, 32, 0.4); }
+            50% { box-shadow: 0 0 30px 5px rgba(245, 130, 32, 0.6), 0 0 0 10px rgba(245, 130, 32, 0); }
+            100% { box-shadow: 0 0 20px -5px rgba(245, 130, 32, 0.4), 0 0 0 0 rgba(245, 130, 32, 0); }
+        }
+        .premium-glow-pulse {
+            animation: glow-pulse 3s infinite;
+        }
+
+        /* Animação do Scanner do Dashboard Interativo */
+        @keyframes scan-radar {
+            0% { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(300px); opacity: 0; }
+        }
+        .animate-scan-radar {
+            animation: scan-radar 3s linear infinite;
+        }
+
+        /* Animação para Carrossel de Depoimentos */
+        .carousel-slide-enter {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        .carousel-slide-enter-active {
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 500ms, transform 500ms;
+        }
+
+        /* Input Slider Customizado (Calculadora ROI) */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #F58220;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(245, 130, 32, 0.6);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        html.dark input[type=range]::-webkit-slider-runnable-track {
+            background: #1e293b;
+        }
+
+        /* Classes de Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+        .reveal-delay-3 { transition-delay: 300ms; }
+        .reveal-delay-4 { transition-delay: 400ms; }
+        .reveal-delay-5 { transition-delay: 500ms; }
+
+        /* Sombra Premium Flutuante */
+        .premium-glow-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(245, 130, 32, 0.3);
+            border-color: rgba(245, 130, 32, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased bg-white dark:bg-[#0a0f16] text-slate-800 dark:text-slate-200 transition-colors duration-500">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+        const CONFIG_SITE = {
+            empresa: {
+                cnpj: "61.895.102/0001-07",
+                ano_fundacao: "2024"
+            },
+            links_externos: {
+                ebook: "https://drive.google.com/file/d/1-j0SF-huVopApwfjsL2NG4lbjEI4BmdY/view?usp=drive_link" // <-- COLOQUE O LINK DO SEU E-BOOK AQUI
+            },
+            whatsapp: {
+                numero: "5522981563336"
+            },
+            clientes: [
+                { name: "Prevenção Tática", logo: "src/ptparc.jpg" },
+                { name: "RETEM Segurança", logo: "src/rtcl.jpeg" },
+                { name: "Gama Trans", logo: "https://placehold.co/400x150/001D2E/FFFFFF/png?text=Gama+Trans" },
+                { name: "Delta Energy", logo: "https://placehold.co/400x150/003B5C/FFFFFF/png?text=Delta+Energy" },
+                { name: "Echo Security", logo: "https://placehold.co/400x150/F58220/FFFFFF/png?text=Echo+Security" },
+            ],
+            unidades: {
+                sede: {
+                    cidade: "Macaé / Rio de Janeiro",
+                    tipo: "Sede Estratégica",
+                    endereco: "Av. Lacerda Agostinho S/N",
+                    descricao: "Atendimento operacional 24/7. Hub de inovação técnica e monitoramento avançado.",
+                    telefone: "21 96561-1884",
+                    responsavel: "Ramon",
+                    status: "Unidade Online"
+                },
+                operacional: {
+                    cidade: "Conceição de Macabu / RJ",
+                    tipo: "Unidade Operacional",
+                    endereco: "RHODIA CONCEIÇÃO DE MACABU, Nº 82",
+                    descricao: "Atendimento técnico de campo, manutenção e comercial especializado.",
+                    telefone: "22 98156-3336",
+                    responsavel: "Fernando",
+                    status: "Unidade Online"
+                },
+                emails: {
+                    contato: "contato@intertrank.com.br",
+                    talentos: "talentos@intertrank.com.br",
+                    etica: "etica@intertrank.com.br"
+                }
+            },
+            imagens: {
+                logo: "src/logo.png",
+                favicon: "src/logo.png",
+                logo_largura_nav: "44px",
+                logo_altura_nav: "44px",
+                logo_largura_footer: "56px",
+                logo_altura_footer: "56px",
+                hero_bg: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=80",
+                black_dash: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                video_thumbnail: "https://img.youtube.com/vi/fs6ndIHw4YY/maxresdefault.jpg",
+                hardware_metrics: "https://images.unsplash.com/photo-1581092334651-ddf26d9a1930?auto=format&fit=crop&w=1200&q=80",
+                video_fundo_hero: "src/intro.mp4", 
+                video_status_ativo: "src/op100.mp4", 
+                video_demonstracao: "src/intro.mp4", 
+                videotelemetria_video: "src/vtele.mp4", 
+                videotelemetria_foto: "src/ctele.jpg" 
+            },
+            galeria: [
+                { type: 'image', url: 'src/spc1.jpeg' },
+                { type: 'image', url: 'src/spc2.jpeg' },
+                { type: 'image', url: 'src/axc1.jpeg' },
+                { type: 'image', url: 'src/axc2.jpeg' },
+                { type: 'image', url: 'src/vy2.jpeg' },
+                { type: 'image', url: 'src/cl1.jpeg' },
+                { type: 'image', url: 'src/rto1.jpeg' },
+                { type: 'image', url: 'src/tle1.jpeg' },
+                { type: 'image', url: 'src/axc3.jpeg' },
+                { type: 'video', videoId: 'Vzl35v1dJaU', thumb: 'https://img.youtube.com/vi/Vzl35v1dJaU/hqdefault.jpg' },
+                { type: 'video', videoId: 'oHcADjJ_0BM', thumb: 'https://img.youtube.com/vi/oHcADjJ_0BM/hqdefault.jpg' }
+            ],
+            redes_sociais: {
+                linkedin: "https://www.linkedin.com/company/intertrank",
+                instagram: "https://www.instagram.com/intertrank/",
+                facebook: "https://www.facebook.com/intertrank"
+            }
+        };
+
+        const TRANSLATIONS = {
+            PT: {
+                nav: ['Início', 'Serviços', 'Galeria', 'Aplicativos', 'Sobre', 'Contato'],
+                reqTest: 'SOLICITAR TESTE VIP',
+                soluInteligentes: 'Soluções Inteligentes e Personalizadas',
+                heroBadge: 'Engenharia em Monitoramento Industrial',
+                heroTitle1: 'Controle',
+                heroTitle2: 'Total.',
+                heroDesc: 'Segurança inabalável com vídeo telemetria industrial de alta precisão para frotas e ativos de valor estratégico.',
+                ctaPlanos: 'Ver Planos',
+                clientes: 'Nossos Clientes',
+                
+                dashSeguro: 'Sistema Seguro',
+                dashPainel: 'Painel',
+                dashAoVivo: 'Em Tempo Real',
+                dashVel: 'Média de Velocidade',
+                dashCams: 'Câmeras Ativas',
+                dashLat: 'Latência de Vídeo',
+
+                whyChooseUs: 'Diferenciais',
+                whyChooseTitle1: 'Por que escolher a',
+                whyChooseTitle2: 'Intertrank?',
+                whyChooseDesc: 'Combinamos hardware de nível militar com software inteligente para garantir o controle absoluto da sua operação logística e assegurar máxima produtividade.',
+                feat1Title: 'Tecnologia de Ponta',
+                feat1Desc: 'Hardware robusto com processamento de IA embarcado e vídeo telemetria de precisão extrema.',
+                feat2Title: 'Suporte Tático 24/7',
+                feat2Desc: 'Central de inteligência operacional de elite pronta para atuar em qualquer situação crítica.',
+                feat3Title: 'Segurança e LGPD',
+                feat3Desc: 'Criptografia avançada de ponta a ponta e total conformidade com as diretrizes de dados.',
+                feat4Title: 'Ecossistema Integrado',
+                feat4Desc: 'Plataforma única e centralizada para gestão de frotas, vídeos e telemetria em tempo real.',
+
+                onboarding: 'Onboarding Digital',
+                etapas: 'Conectividade em 3 Etapas.',
+                instrucoes_app: [
+                    { passo: "1. Baixar", descricao: "Acesse a App Store ou Google Play e pesquise por 'Intertrank Mobile' para instalar o software oficial.", icone: "download-cloud" },
+                    { passo: "2. Ativação Segura", descricao: "Utilize as credenciais criptografadas enviadas para seu e-mail após a instalação técnica do hardware no seu ativo.", icone: "key-round" },
+                    { passo: "3. Gestão Contínua", descricao: "Visualize o mapa, emita comandos de bloqueio e acesse as câmeras instantaneamente pela interface.", icone: "smartphone" }
+                ],
+
+                vtBadge: 'Análise Comportamental',
+                vtTitle1: 'Vídeo Telemetria',
+                vtTitle2: 'Avançada.',
+                vtDesc: 'Monitoramento contínuo com gravação de incidentes em tempo real. Nossos algoritmos detectam fadiga, distração e uso de celular ao volante, protegendo o motorista e a sua carga.',
+                vtList: [
+                    "Câmeras MDVR blindadas para interior e exterior do veículo.",
+                    "Alerta de fadiga e sonolência em tempo real via Inteligência Artificial.",
+                    "Transmissão ao vivo 4G/5G diretamente para seu painel de controle."
+                ],
+
+                ecoBadge: 'Ecossistema Operacional',
+                ecoTitle: 'Soluções para cada Perfil.',
+                ecoCards: [
+                    { t: "Caminhão", d: "Gestão técnica de caminhões e ativos pesados com foco em ROI.", i: "truck" },
+                    { t: "Rastreio Agro", d: "Tecnologia de precisão para maquinaria agrícola e gestão de safra 24h.", i: "tractor" },
+                    { t: "Carro/Moto", d: "Segurança de alto padrão com bloqueio instantâneo.", i: "car" },
+                    { t: "Celular Safe", d: "Rastreamento discreto e proteção total de dados pessoais.", i: "smartphone" },
+                    { t: "Animais GPS", d: "Localização precisa via coleiras inteligentes IP67.", i: "dog" }
+                ],
+
+                blBadge: 'Black Line Premium',
+                blTitle1: 'Intertrank',
+                blTitle2: 'Black.',
+                blList: [
+                    { t: "MDVR 4G Pro", d: "Até 8 câmeras Full HD simultâneas com backup em nuvem.", i: "video" },
+                    { t: "Telemetria CAN", d: "Leitura técnica profunda do motor e eletrônica preventiva.", i: "activity" }
+                ],
+                blBtn: 'Ver Portfólio Black',
+
+                hwBadge: 'Engenharia de Hardware',
+                hwTitle1: 'Hardware que',
+                hwTitle2: 'Antecipa o Risco.',
+                hwDesc: 'Processamos comportamentos em milissegundos através de hardware militar certificado IP67 de alta durabilidade, garantindo visibilidade total da frota.',
+                hwF1T: 'Processamento',
+                hwF1D: 'Arquitetura Quad-Core dedicada para análise tática de vídeo HD em tempo real.',
+                hwF2T: 'Conectividade',
+                hwF2D: 'Módulo 5G otimizado para cobertura ininterrupta em áreas remotas críticas.',
+                hwStatus: 'Status do Ativo',
+                hwStatusVal: '100% OPERACIONAL',
+                hwResp: 'Taxa de Resposta',
+
+                roiTitle: 'Calculadora de ROI',
+                roiSubtitle: 'Simule a economia financeira da sua frota.',
+                roiFleet: 'Tamanho da Frota',
+                roiVeh: 'veículos',
+                roiFuel: 'Economia de Combustível',
+                roiMaint: 'Redução de Manutenção',
+                roiRet: 'Retorno Estimado',
+
+                depoimentosTitle: 'O que dizem',
+                depoimentosTitle2: 'nossos clientes.',
+                depoimentosSub: 'Feedback de Performance',
+                depoimentos: [
+                    { name: "Ricardo Mendes", role: "Gestor de Frota - TransLog", text: "A vídeo telemetria da Intertrank reduziu nossos custos operacionais em 25% no primeiro semestre. A precisão dos dados é impressionante. É uma mudança de paradigma na logística moderna.", stars: 5, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" },
+                    { name: "Carla Silveira", role: "Proprietária - VIP Care", text: "Uso as coleiras GPS nos meus cães de raça e a paz de espírito de saber onde eles estão em tempo real não tem preço. O suporte é rápido e eficiente, recomendo a 100%!", stars: 5, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" },
+                    { name: "Marcos Oliveira", role: "Engenheiro Agrônomo", text: "O rastreio Agro Custom permitiu um controle total sobre o consumo de diesel e rotas das máquinas. Tecnologia de ponta perfeitamente aplicada ao campo que otimizou toda a nossa colheita.", stars: 5, image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" }
+                ],
+
+                demoBadge: 'Demonstração Visual',
+                demoTitle: 'Sinta a Tecnologia.',
+                faqBadge: 'Tire suas dúvidas',
+                faqTitle1: 'Perguntas',
+                faqTitle2: 'Frequentes.',
+                faq: [
+                    { pergunta: "Como funciona a tecnologia da Intertrank?", resposta: "Nossa tecnologia utiliza hardware de precisão e vídeo telemetria industrial para processar dados em tempo real, garantindo segurança e controle logístico ininterrupto através de algoritmos avançados de IA." },
+                    { pergunta: "Qual o prazo de instalação do sistema?", resposta: "Após a contratação, nossa equipe técnica agenda a instalação em até 48 horas úteis, dependendo da sua localidade e da complexidade da sua frota de veículos ou ativos." },
+                    { pergunta: "Os aplicativos funcionam em qualquer celular?", resposta: "Sim! Disponibilizamos aplicativos nativos tanto para Android (Play Store) quanto para iOS (iPhone/App Store), garantindo acesso total aos seus ativos em qualquer lugar do mundo." },
+                    { pergunta: "Como funciona o suporte tático 24 horas?", resposta: "Possuímos uma central de controle de elite que opera 24/7, pronta para intervir imediatamente em casos de pânico, desvio de rota, roubo ou qualquer assistência técnica necessária." },
+                    { pergunta: "O rastreamento funciona em áreas sem sinal de celular?", resposta: "Sim, para operações críticas e rurais, utilizamos módulos com memória interna que sincronizam os dados assim que detectam sinal, ou redundância via satélite para a linha Agro Custom." }
+                ],
+
+                metrics: [
+                    { l: "Ativos Monitorados", i: "truck" }, { l: "Clientes Satisfeitos", i: "users" },
+                    { l: "Controle Tático VIP", i: "clock" }, { l: "Custos Reduzidos", i: "trending-down" }
+                ],
+
+                leadMaterial: 'Material Exclusivo',
+                leadTitle: 'Guia de Redução de Custos',
+                leadSubtitle: 'Baixe gratuitamente nosso eBook exclusivo para Gestores de Frota e otimize seus resultados.',
+                leadEmail: 'Seu E-mail Profissional',
+                leadFrota: 'Nº de Veículos na Frota',
+                leadBtn: 'Baixar Agora Grátis',
+                leadLgpd: '*Não enviamos spam. Protegido pela LGPD.',
+                leadBook: 'O Guia Definitivo da Telemetria',
+
+                footNav: 'Navegação', footEmp: 'Empresa', footLeg: 'Legal',
+                footCrip: 'Criptografia 256-bit', footServ: 'Servidores Tier III', footConf: 'Conformidade LGPD',
+                floatPlans: 'Tabelas de Planos', floatWpp: 'Falar com Consultor',
+                cookieTitle: 'Privacidade LGPD', cookieDesc: 'Utilizamos cookies para otimizar sua experiência, de acordo com nossa', cookieL: 'Política de Privacidade', cookieBtn: 'Aceitar e Continuar',
+                
+                planos: [
+                    { icon: "bike", name: "Moto", ads: "R$ 150,00", mensal: "R$ 29,90", features: ["Rastreamento 24h", "Cerca Digital", "Alerta de Ignição"], key: "plano_moto" },
+                    { icon: "car", name: "Carro", ads: "R$ 150,00", mensal: "R$ 49,90", features: ["Bloqueio via App", "Assistência 24h", "Histórico de 1 ano"], key: "plano_carro" },
+                    { icon: "truck", name: "Caminhão", ads: "R$ 200,00", mensal: "R$ 59,90", features: ["Gestão de Ativos", "Logística Avançada", "Check-in Entrega"], key: "plano_caminhao" },
+                    { icon: "smartphone", name: "Celular Safe", ads: "GRÁTIS", mensal: "R$ 14,90", features: ["Localização de Precisão", "Histórico de Trajeto", "Proteção de Dados"], key: "plano_celular" },
+                    { icon: "dog", name: "Coleira Pet GPS", ads: "R$ 99,90", mensal: "R$ 19,90", features: ["Resistente IP67", "Alerta de Perímetro", "Bateria Longa"], key: "plano_pet" },
+                    { icon: "star", name: "Black Premium", ads: "PERSONALIZADO", mensal: "CONSULTAR", features: ["Vídeo 4G Full HD", "Telemetria CAN Bus L2", "Gestão VIP 24h", "Até 4 Câmeras"], premium: true, key: "plano_black" },
+                    { icon: "sprout", name: "Agro Custom", ads: "PERSONALIZADO", mensal: "CONSULTAR", features: ["Maquinário Pesado", "Controle de Safra", "Gestão de Diesel", "Horímetro Real-Time"], premium: true, key: "plano_agro" }
+                ],
+                planosModalTitle: 'Planos de Monitoramento', planosModalSub: 'Escolha a sua tecnologia de blindagem', planosAdesao: 'Adesão', planosAssinar: 'Assinar Agora',
+                
+                galeriaTitle: 'Galeria Técnica', galeriaSub: 'Portfólio de Operações Industrial',
+                galeriaItems: [
+                    { title: 'Cliente', desc: 'Monitoramento em tempo real de ativos.' }, { title: 'Cliente', desc: 'Monitoramento em tempo real de ativos.' },
+                    { title: 'Cliente', desc: 'Monitoramento em tempo real de ativos.' }, { title: 'Cliente', desc: 'Monitoramento em tempo real de ativos.' },
+                    { title: 'Cliente', desc: 'Monitoramento em tempo real de ativos.' }, { title: 'Cliente', desc: 'Monitoramento em tempo real de ativos.' },
+                    { title: 'Cliente', desc: 'Monitoramento de ativos Pesados.' }, { title: 'Vídeo Telemetria 3 Câmeras', desc: 'Telemetria avançada de Vídeo.' },
+                    { title: 'Instalador', desc: 'Nosso técnico especializado.' }, { title: 'Apresentação Institucional', desc: 'Conheça nossa tecnologia.' },
+                    { title: 'Treinamento de Equipes', desc: 'Suporte técnico especializado 24h.' }
+                ],
+
+                appsModalTitle: 'Nossa Tecnologia Móvel', appsModalSub: 'Ecossistema de Aplicativos Intertrank', appsSobre: 'Sobre o Aplicativo', appsComo: 'Como Usar',
+                apps: [
+                    { icon: "smartphone", name: "Intertrank Mobile", tagline: "Sua Frota na Palma da Mão", desc: "O aplicativo Intertrank Mobile oferece controle total sobre seus veículos e ativos em tempo real. Com uma interface intuitiva, é a ferramenta indispensável para gestores e proprietários que buscam segurança e agilidade.", usage: ["Faça login com as credenciais fornecidas na ativação.", "Visualize no mapa a posição exata de todos os seus veículos.", "Receba notificações push de ignição, excesso de velocidade e cercas digitais.", "Envie comandos de bloqueio e desbloqueio de forma segura."], ios: "https://apps.apple.com/br/app/itrackapp/id1544143006", android: "https://play.google.com/store/apps/details?id=br.intertrack.itrackapp" },
+                    { icon: "video", name: "Video Pro Intertrank", tagline: "Gestão Visual de Incidentes", desc: "Exclusivo para clientes da linha Black, este aplicativo permite o acesso remoto às câmeras do MDVR em tempo real, além da análise de telemetria baseada no comportamento de condução.", usage: ["Acesse o dashboard de vídeos ao vivo via 4G/5G.", "Recupere gravações históricas diretamente do disco rígido embarcado.", "Gere relatórios de fadiga e distração do motorista via IA.", "Configure alertas visuais para zonas de risco."], ios: "https://apps.apple.com/br/app/itrackapp/id1544143006", android: "https://play.google.com/store/apps/details?id=br.intertrack.itrackapp" }
+                ],
+
+                wpNav: "Olá Intertrank! Gostaria de solicitar um teste VIP via site.", wpPlanos: "Olá! Gostaria de mais informações sobre os planos.",
+            },
+            EN: {
+                nav: ['Home', 'Services', 'Gallery', 'Apps', 'About', 'Contact'],
+                reqTest: 'REQUEST VIP TRIAL',
+                soluInteligentes: 'Smart and Customized Solutions',
+                heroBadge: 'Industrial Monitoring Engineering',
+                heroTitle1: 'Total',
+                heroTitle2: 'Control.',
+                heroDesc: 'Unshakeable security with high-precision industrial video telemetry for fleets and strategic assets.',
+                ctaPlanos: 'View Plans',
+                clientes: 'Our Clients',
+                
+                dashSeguro: 'Secure System', dashPainel: 'Live', dashAoVivo: 'Panel', dashVel: 'Average Speed', dashCams: 'Active Cameras', dashLat: 'Video Latency',
+                
+                whyChooseUs: 'Differentiators', whyChooseTitle1: 'Why choose', whyChooseTitle2: 'Intertrank?', whyChooseDesc: 'We combine military-grade hardware with intelligent software to ensure absolute control of your logistics operation and guarantee maximum productivity.',
+                feat1Title: 'Cutting-Edge Tech', feat1Desc: 'Robust hardware with embedded AI processing and extreme precision video telemetry.', feat2Title: '24/7 Tactical Support', feat2Desc: 'Elite operational intelligence center ready to act in any critical emergency situation.', feat3Title: 'Security & GDPR', feat3Desc: 'Advanced end-to-end encryption and full compliance with data protection guidelines.', feat4Title: 'Integrated Ecosystem', feat4Desc: 'Single centralized platform for fleet management, live videos, and real-time telemetry.',
+                
+                onboarding: 'Digital Onboarding', etapas: 'Connectivity in 3 Steps.',
+                instrucoes_app: [{ passo: "1. Download", descricao: "Access the App Store or Google Play to install the official software.", icone: "download-cloud" }, { passo: "2. Secure Activation", descricao: "Use the encrypted credentials sent to your email after hardware installation.", icone: "key-round" }, { passo: "3. Real-Time Mgmt", descricao: "View the map, issue block commands, and access cameras instantly.", icone: "smartphone" }],
+                
+                vtBadge: 'Behavioral Analysis', vtTitle1: 'Advanced Video', vtTitle2: 'Telemetry.', vtDesc: 'Continuous monitoring with real-time incident recording. Our algorithms detect fatigue, distraction, and phone usage, protecting the driver.',
+                vtList: ["Armored MDVR cameras for vehicle interior and exterior.", "Real-time fatigue and drowsiness alerts via AI.", "4G/5G live streaming directly to your dashboard."],
+                
+                ecoBadge: 'Operational Ecosystem', ecoTitle: 'Solutions for every Profile.',
+                ecoCards: [{ t: "Trucks", d: "Technical management of heavy assets with ROI focus.", i: "truck" }, { t: "Agro Tracking", d: "Precision tech for agricultural machinery 24/7.", i: "tractor" }, { t: "Car/Moto", d: "High-standard security with instant blocking.", i: "car" }, { t: "Mobile Safe", d: "Discreet tracking and full data protection.", i: "smartphone" }, { t: "Pet GPS", d: "Precise location via IP67 smart collars.", i: "dog" }],
+                
+                blBadge: 'Black Line Premium', blTitle1: 'Intertrank', blTitle2: 'Black.',
+                blList: [{ t: "MDVR 4G Pro", d: "Up to 8 simultaneous Full HD cameras with cloud backup.", i: "video" }, { t: "CAN Telemetry", d: "Deep engine reading and preventive electronics.", i: "activity" }],
+                blBtn: 'View Black Portfolio',
+                
+                hwBadge: 'Hardware Engineering', hwTitle1: 'Hardware that', hwTitle2: 'Anticipates Risk.', hwDesc: 'We process behaviors in milliseconds through IP67 certified military hardware, ensuring total fleet visibility.',
+                hwF1T: 'Processing', hwF1D: 'Dedicated Quad-Core architecture for real-time tactical HD video analysis.', hwF2T: 'Connectivity', hwF2D: 'Optimized 5G module for uninterrupted coverage in remote areas.',
+                hwStatus: 'Asset Status', hwStatusVal: '100% OPERATIONAL', hwResp: 'Response Rate',
+                
+                roiTitle: 'ROI Calculator', roiSubtitle: 'Simulate your fleet\'s financial savings.', roiFleet: 'Fleet Size', roiVeh: 'vehicles', roiFuel: 'Fuel Savings', roiMaint: 'Maintenance Reduction', roiRet: 'Estimated Return',
+                
+                depoimentosTitle: 'What our', depoimentosTitle2: 'clients say.', depoimentosSub: 'Performance Feedback',
+                depoimentos: [
+                    { name: "Ricardo Mendes", role: "Fleet Manager", text: "Intertrank's video telemetry reduced our operational costs by 25% in the first semester. The data precision is impressive. It's a paradigm shift in modern logistics.", stars: 5, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" },
+                    { name: "Carla Silveira", role: "Owner - VIP Care", text: "I use the GPS collars on my purebred dogs and the peace of mind knowing where they are in real-time is priceless. The support is fast and efficient, 100% recommended!", stars: 5, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" },
+                    { name: "Marcos Oliveira", role: "Agronomist", text: "The Agro Custom tracking allowed us total control over diesel consumption and machine routes. Cutting-edge technology perfectly applied to the field that optimized our entire harvest.", stars: 5, image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" }
+                ],
+                
+                demoBadge: 'Visual Demonstration', demoTitle: 'Feel the Technology.', faqBadge: 'Any Questions?', faqTitle1: 'Frequently Asked', faqTitle2: 'Questions.',
+                faq: [
+                    { pergunta: "How does the technology work?", resposta: "Our technology uses precision hardware and industrial video telemetry to process data in real-time, ensuring security and continuous logistical control through advanced AI algorithms." },
+                    { pergunta: "What is the installation timeframe?", resposta: "After contracting, our technical team schedules the installation within 48 business hours, depending on your location and the complexity of your fleet or assets." },
+                    { pergunta: "Do the apps work on any phone?", resposta: "Yes! We provide native apps for both Android (Play Store) and iOS (iPhone/App Store), ensuring full access to your assets anywhere in the world." },
+                    { pergunta: "How does the 24-hour tactical support work?", resposta: "We have an elite control center that operates 24/7, ready to intervene immediately in cases of panic, route deviation, theft, or any necessary technical assistance." },
+                    { pergunta: "Does tracking work without cell signal?", resposta: "Yes, for critical and rural operations, we use modules with internal memory that sync data as soon as they detect a signal, or satellite redundancy for the Agro Custom line." }
+                ],
+                
+                metrics: [{ l: "Monitored Assets", i: "truck" }, { l: "Satisfied Clients", i: "users" }, { l: "VIP Tactical Control", i: "clock" }, { l: "Reduced Costs", i: "trending-down" }],
+                
+                leadMaterial: 'Exclusive Material', leadTitle: 'Cost Reduction Guide', leadSubtitle: 'Download our free eBook for Fleet Managers and optimize results.', leadEmail: 'Your Business Email', leadFrota: 'Number of Vehicles', leadBtn: 'Download Now for Free', leadLgpd: '*No spam. GDPR Protected.', leadBook: 'The Ultimate Telemetry Guide',
+                
+                footNav: 'Navigation', footEmp: 'Company', footLeg: 'Legal', footCrip: '256-bit Encryption', footServ: 'Tier III Servers', footConf: 'GDPR Compliant',
+                floatPlans: 'Plan Tables', floatWpp: 'Talk to Consultant', cookieTitle: 'GDPR Privacy', cookieDesc: 'We use cookies to optimize your experience, according to our', cookieL: 'Privacy Policy', cookieBtn: 'Accept and Continue',
+                
+                planos: [
+                    { icon: "bike", name: "Motorcycle", ads: "$ 30.00", mensal: "$ 6.00", features: ["24h Tracking", "Digital Fence", "Ignition Alert"], key: "plano_moto" },
+                    { icon: "car", name: "Car", ads: "$ 30.00", mensal: "$ 10.00", features: ["App Block", "24h Assistance", "1-year History"], key: "plano_carro" },
+                    { icon: "truck", name: "Truck", ads: "$ 40.00", mensal: "$ 12.00", features: ["Asset Mgmt", "Advanced Logistics", "Delivery Check-in"], key: "plano_caminhao" },
+                    { icon: "smartphone", name: "Mobile Safe", ads: "FREE", mensal: "$ 3.00", features: ["Precision Loc", "Route History", "Data Protection"], key: "plano_celular" },
+                    { icon: "dog", name: "Pet GPS Collar", ads: "$ 20.00", mensal: "$ 4.00", features: ["IP67 Resistant", "Perimeter Alert", "Long Battery"], key: "plano_pet" },
+                    { icon: "star", name: "Black Premium", ads: "CUSTOM", mensal: "CONSULT", features: ["Full HD Video", "CAN Bus Telemetry", "24h VIP Mgmt", "Up to 4 Cameras"], premium: true, key: "plano_black" },
+                    { icon: "sprout", name: "Agro Custom", ads: "CUSTOM", mensal: "CONSULT", features: ["Heavy Machinery", "Crop Control", "Diesel Mgmt", "Real-Time Hour Meter"], premium: true, key: "plano_agro" }
+                ],
+                planosModalTitle: 'Monitoring Plans', planosModalSub: 'Choose your shielding tech', planosAdesao: 'Setup', planosAssinar: 'Subscribe Now',
+                
+                galeriaTitle: 'Technical Gallery', galeriaSub: 'Industrial Operations Portfolio',
+                galeriaItems: [{ title: 'Client', desc: 'Real-time tracking.' }, { title: 'Client', desc: 'Real-time tracking.' }, { title: 'Client', desc: 'Real-time tracking.' }, { title: 'Client', desc: 'Real-time tracking.' }, { title: 'Client', desc: 'Real-time tracking.' }, { title: 'Client', desc: 'Real-time tracking.' }, { title: 'Client', desc: 'Heavy asset tracking.' }, { title: '3-Camera Video', desc: 'Advanced Telemetry.' }, { title: 'Installer', desc: 'Our specialized Tech.' }, { title: 'Presentation', desc: 'Know our tech.' }, { title: 'Team Training', desc: '24h tech support.' }],
+                
+                appsModalTitle: 'Our Mobile Tech', appsModalSub: 'Intertrank Apps Ecosystem', appsSobre: 'About the App', appsComo: 'How to Use',
+                apps: [
+                    { icon: "smartphone", name: "Intertrank Mobile", tagline: "Your Fleet in your Hand", desc: "The Intertrank Mobile app offers total control over your vehicles and assets in real-time. With an intuitive interface, it is the indispensable tool for managers and owners seeking security and agility.", usage: ["Login securely with your credentials.", "View exact position of all vehicles on map.", "Receive push notifications for ignition and speed.", "Send block and unblock commands securely."], ios: "https://apps.apple.com/br/app/itrackapp/id1544143006", android: "https://play.google.com/store/apps/details?id=br.intertrack.itrackapp" },
+                    { icon: "video", name: "Video Pro Intertrank", tagline: "Visual Incident Mgmt", desc: "Exclusive to Black line clients, this app allows remote access to MDVR cameras in real-time, plus telemetry analysis based on driving behavior.", usage: ["Access live video dashboard via 4G/5G.", "Recover historical recordings from hard drive.", "Generate AI driver fatigue reports.", "Configure visual alerts for risk zones."], ios: "https://apps.apple.com/br/app/itrackapp/id1544143006", android: "https://play.google.com/store/apps/details?id=br.intertrack.itrackapp" }
+                ],
+                
+                wpNav: "Hello Intertrank! I'd like a VIP trial.", wpPlanos: "Hello! I'd like more info on plans."
+            },
+            ES: {
+                nav: ['Inicio', 'Servicios', 'Galería', 'Aplicaciones', 'Nosotros', 'Contacto'],
+                reqTest: 'SOLICITAR PRUEBA VIP',
+                soluInteligentes: 'Soluciones Inteligentes y Personalizadas',
+                heroBadge: 'Ingeniería en Monitoreo Industrial',
+                heroTitle1: 'Control',
+                heroTitle2: 'Total.',
+                heroDesc: 'Seguridad inquebrantable con videotelemetría industrial de alta precisión para flotas y activos estratégicos.',
+                ctaPlanos: 'Ver Planes',
+                clientes: 'Nuestros Clientes',
+                
+                dashSeguro: 'Sistema Seguro', dashPainel: 'Panel', dashAoVivo: 'En Vivo', dashVel: 'Velocidad Media', dashCams: 'Cámaras Activas', dashLat: 'Latencia de Video',
+                
+                whyChooseUs: 'Diferenciadores', whyChooseTitle1: '¿Por qué elegir', whyChooseTitle2: 'Intertrank?', whyChooseDesc: 'Combinamos hardware de grado militar con software inteligente para garantizar el control absoluto de su operación logística.',
+                feat1Title: 'Tecnología de Punta', feat1Desc: 'Hardware robusto con procesamiento de IA integrado y videotelemetría extrema.', feat2Title: 'Soporte Táctico 24/7', feat2Desc: 'Centro de inteligencia operativa de élite listo para actuar.', feat3Title: 'Seguridad y LGPD', feat3Desc: 'Cifrado avanzado y pleno cumplimiento de protección de datos.', feat4Title: 'Ecosistema Integrado', feat4Desc: 'Plataforma única para gestión de flotas, videos y telemetría.',
+                
+                onboarding: 'Onboarding Digital', etapas: 'Conectividad en 3 Pasos.',
+                instrucoes_app: [{ passo: "1. Descargar", descricao: "Acceda a la App Store o Google Play para instalar el software.", icone: "download-cloud" }, { passo: "2. Activación Segura", descricao: "Use las credenciales enviadas a su correo después de la instalación.", icone: "key-round" }, { passo: "3. Gestión Real", descricao: "Visualice el mapa y acceda a las cámaras al instante.", icone: "smartphone" }],
+                
+                vtBadge: 'Análisis de Comportamiento', vtTitle1: 'Videotelemetría', vtTitle2: 'Avanzada.', vtDesc: 'Monitoreo continuo con grabación de incidentes en tiempo real. Nuestros algoritmos detectan fatiga y distracciones.',
+                vtList: ["Cámaras MDVR blindadas interior/exterior.", "Alerta de fatiga en tiempo real vía IA.", "Transmisión 4G/5G directo al panel de control."],
+                
+                ecoBadge: 'Ecosistema Operativo', ecoTitle: 'Soluciones para cada Perfil.',
+                ecoCards: [{ t: "Camión", d: "Gestión técnica de camiones con enfoque en ROI.", i: "truck" }, { t: "Rastreo Agro", d: "Tecnología de precisión para maquinaria agrícola.", i: "tractor" }, { t: "Coche/Moto", d: "Seguridad de alto estándar con bloqueo instantáneo.", i: "car" }, { t: "Móvil Seguro", d: "Rastreo discreto y protección de datos.", i: "smartphone" }, { t: "Mascotas GPS", d: "Ubicación precisa vía collares IP67.", i: "dog" }],
+                
+                blBadge: 'Black Line Premium', blTitle1: 'Intertrank', blTitle2: 'Black.',
+                blList: [{ t: "MDVR 4G Pro", d: "Hasta 8 cámaras Full HD simultáneas con backup.", i: "video" }, { t: "Telemetría CAN", d: "Lectura profunda del motor.", i: "activity" }],
+                blBtn: 'Ver Portafolio Black',
+                
+                hwBadge: 'Ingeniería de Hardware', hwTitle1: 'Hardware que', hwTitle2: 'Anticipa el Riesgo.', hwDesc: 'Procesamos comportamientos en milisegundos a través de hardware IP67.',
+                hwF1T: 'Procesamiento', hwF1D: 'Arquitectura Quad-Core para análisis de video HD.', hwF2T: 'Conectividad', hwF2D: 'Módulo 5G optimizado para cobertura ininterrumpida.',
+                hwStatus: 'Estado del Activo', hwStatusVal: '100% OPERATIVO', hwResp: 'Tasa de Respuesta',
+                
+                roiTitle: 'Calculadora de ROI', roiSubtitle: 'Simule el ahorro financiero de su flota.', roiFleet: 'Tamaño de la Flota', roiVeh: 'vehículos', roiFuel: 'Ahorro Combustible', roiMaint: 'Reducción Mantenimiento', roiRet: 'Retorno Estimado',
+                
+                depoimentosTitle: 'Lo que dicen', depoimentosTitle2: 'nuestros clientes.', depoimentosSub: 'Feedback de Rendimiento',
+                depoimentos: [
+                    { name: "Ricardo Mendes", role: "Gestor de Flota", text: "La videotelemetría de Intertrank redujo nuestros costos operativos en un 25% en el primer semestre. La precisión de los datos es impresionante. Es un cambio de paradigma en la logística moderna.", stars: 5, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" },
+                    { name: "Carla Silveira", role: "Propietaria - VIP Care", text: "Uso los collares GPS en mis perros de raza y la tranquilidad de saber dónde están en tiempo real no tiene precio. ¡El soporte es rápido y eficiente, lo recomiendo 100%!", stars: 5, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" },
+                    { name: "Marcos Oliveira", role: "Ingeniero Agrónomo", text: "El rastreo Agro Custom nos permitió un control total sobre el consumo de diésel y rutas de las máquinas. Tecnología de punta aplicada al campo que optimizó toda nuestra cosecha.", stars: 5, image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" }
+                ],
+                
+                demoBadge: 'Demostración Visual', demoTitle: 'Siente la Tecnología.', faqBadge: 'Resuelve tus dudas', faqTitle1: 'Preguntas', faqTitle2: 'Frecuentes.',
+                faq: [
+                    { pergunta: "¿Cómo funciona la tecnología de Intertrank?", resposta: "Nuestra tecnología utiliza hardware de precisión y videotelemetría industrial para procesar datos en tiempo real, garantizando seguridad a través de algoritmos avanzados de IA." },
+                    { pergunta: "¿Cuál es el plazo de instalación del sistema?", resposta: "Después de contratar, nuestro equipo técnico programa la instalación en un plazo de 48 horas hábiles, dependiendo de su ubicación y la complejidad de su flota." },
+                    { pergunta: "¿Las aplicaciones funcionan en cualquier celular?", resposta: "¡Sí! Ofrecemos aplicaciones nativas tanto para Android (Play Store) como para iOS (iPhone/App Store)." },
+                    { pergunta: "¿Cómo funciona el soporte táctico 24 horas?", resposta: "Contamos con un centro de control de élite que opera 24/7, listo para intervenir de inmediato en casos de pánico, desvío de ruta o asistencia técnica." },
+                    { pergunta: "¿El rastreo funciona en áreas sin señal de celular?", resposta: "Sí, para operaciones rurales utilizamos módulos con memoria interna que sincronizan los datos en cuanto detectan señal, o redundancia satelital para la línea Agro Custom." }
+                ],
+                
+                metrics: [{ l: "Activos Monitoreados", i: "truck" }, { l: "Clientes Satisfechos", i: "users" }, { l: "Control Táctico VIP", i: "clock" }, { l: "Costos Reducidos", i: "trending-down" }],
+                
+                leadMaterial: 'Material Exclusivo', leadTitle: 'Guía de Reducción de Costos', leadSubtitle: 'Descarga gratis nuestro eBook exclusivo para Gestores de Flotas y optimiza resultados.', leadEmail: 'Tu Email Profesional', leadFrota: 'Nº de Vehículos', leadBtn: 'Descargar Gratis', leadLgpd: '*Sin spam. Protegido por LGPD.', leadBook: 'La Guía de Telemetría',
+                
+                footNav: 'Navegación', footEmp: 'Empresa', footLeg: 'Legal', footCrip: 'Cifrado 256-bit', footServ: 'Servidores Tier III', footConf: 'Cumplimiento LGPD',
+                floatPlans: 'Tablas de Planes', floatWpp: 'Hablar con Consultor', cookieTitle: 'Privacidad LGPD', cookieDesc: 'Usamos cookies para optimizar tu experiencia, de acuerdo con nuestra', cookieL: 'Política de Privacidad', cookieBtn: 'Aceptar y Continuar',
+                
+                planos: [
+                    { icon: "bike", name: "Moto", ads: "R$ 150,00", mensal: "R$ 29,90", features: ["Rastreo 24h", "Cerca Digital", "Alerta de Ignición"], key: "plano_moto" },
+                    { icon: "car", name: "Coche", ads: "R$ 150,00", mensal: "R$ 49,90", features: ["Bloqueo App", "Asistencia 24h", "1 año Historial"], key: "plano_carro" },
+                    { icon: "truck", name: "Camión", ads: "R$ 200,00", mensal: "R$ 59,90", features: ["Gestión Activos", "Logística Avanzada", "Check-in Entrega"], key: "plano_caminhao" },
+                    { icon: "smartphone", name: "Móvil Seguro", ads: "GRATIS", mensal: "R$ 14,90", features: ["Ubicación", "Historial Rutas", "Protección Datos"], key: "plano_celular" },
+                    { icon: "dog", name: "Mascotas GPS", ads: "R$ 99,90", mensal: "R$ 19,90", features: ["Resistente IP67", "Alerta Perímetro", "Batería Larga"], key: "plano_pet" },
+                    { icon: "star", name: "Black Premium", ads: "PERSONAL", mensal: "CONSULTAR", features: ["Video 4G HD", "Telemetría CAN Bus", "Gestión VIP 24h", "Hasta 4 Cámaras"], premium: true, key: "plano_black" },
+                    { icon: "sprout", name: "Agro Custom", ads: "PERSONAL", mensal: "CONSULTAR", features: ["Maquinaria Pesada", "Control de Cosecha", "Gestión de Diésel", "Horómetro Real-Time"], premium: true, key: "plano_agro" }
+                ],
+                planosModalTitle: 'Planes de Monitoreo', planosModalSub: 'Elige tu tecnología de blindaje', planosAdesao: 'Adhesión', planosAssinar: 'Suscribir Ahora',
+                
+                galeriaTitle: 'Galería Técnica', galeriaSub: 'Portafolio de Operaciones',
+                galeriaItems: [{ title: 'Cliente', desc: 'Monitoreo en tiempo real.' }, { title: 'Cliente', desc: 'Monitoreo en tiempo real.' }, { title: 'Cliente', desc: 'Monitoreo en tiempo real.' }, { title: 'Cliente', desc: 'Monitoreo en tiempo real.' }, { title: 'Cliente', desc: 'Monitoreo en tiempo real.' }, { title: 'Cliente', desc: 'Monitoreo en tiempo real.' }, { title: 'Cliente', desc: 'Monitoreo de activos pesados.' }, { title: 'Video Telemetría', desc: 'Telemetría avanzada.' }, { title: 'Instalador', desc: 'Técnico especializado.' }, { title: 'Presentación', desc: 'Conoce la tecnología.' }, { title: 'Entrenamiento', desc: 'Soporte 24h.' }],
+                
+                appsModalTitle: 'Nuestra Tecnología Móvil', appsModalSub: 'Ecosistema de Apps Intertrank', appsSobre: 'Sobre la App', appsComo: 'Cómo Usar',
+                apps: [
+                    { icon: "smartphone", name: "Intertrank Mobile", tagline: "Tu Flota en la Mano", desc: "La aplicación Intertrank Mobile ofrece control total sobre tus vehículos y activos en tiempo real. Con una interfaz intuitiva, es la herramienta indispensable para gestores y propietarios que buscan seguridad.", usage: ["Haz login con tus credenciales.", "Visualiza en el mapa la posición exacta.", "Recibe notificaciones push de eventos.", "Envía comandos de bloqueo de forma segura."], ios: "https://apps.apple.com/br/app/itrackapp/id1544143006", android: "https://play.google.com/store/apps/details?id=br.intertrack.itrackapp" },
+                    { icon: "video", name: "Video Pro Intertrank", tagline: "Gestión Visual", desc: "Exclusivo para clientes de la línea Black, esta aplicación permite el acceso remoto a las cámaras del MDVR en tiempo real, además del análisis de telemetría.", usage: ["Accede al panel en vivo vía 4G.", "Recupera grabaciones históricas.", "Genera reportes de fatiga de IA.", "Configura alertas visuales."], ios: "https://apps.apple.com/br/app/itrackapp/id1544143006", android: "https://play.google.com/store/apps/details?id=br.intertrack.itrackapp" }
+                ],
+                
+                wpNav: "¡Hola Intertrank! Quiero una prueba VIP.", wpPlanos: "¡Hola! Quiero más info de los planes."
+            }
+        };
+
+        // Componente Icon Seguro
+        const Icon = React.memo(function Icon({ name, size = 24, className = "" }) {
+            const svgRef = useRef(null);
+            useEffect(() => {
+                if (window.lucide && svgRef.current && name !== 'whatsapp') {
+                    svgRef.current.innerHTML = `<i data-lucide="${name}" class="${className}"></i>`;
+                    window.lucide.createIcons({ root: svgRef.current });
+                }
+            }, [name, className]);
+
+            const socialIcons = {
+                facebook: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>,
+                instagram: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>,
+                linkedin: <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>,
+                whatsapp: <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.305-.88-.653-1.474-1.46-1.647-1.757-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            };
+
+            if (socialIcons[name.toLowerCase()]) return socialIcons[name.toLowerCase()];
+            return <span ref={svgRef} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: size, height: size }}></span>;
+        });
+
+        const AnimatedNumber = React.memo(({ end, prefix = '', suffix = '', decimals = 0, duration = 2000 }) => {
+            const [count, setCount] = useState(0);
+            const ref = useRef(null);
+
+            useEffect(() => {
+                const observer = new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) {
+                        let startTimestamp = null;
+                        const step = (timestamp) => {
+                            if (!startTimestamp) startTimestamp = timestamp;
+                            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                            const ease = 1 - Math.pow(1 - progress, 4); 
+                            setCount(end * ease);
+                            if (progress < 1) window.requestAnimationFrame(step);
+                            else setCount(end); 
+                        };
+                        window.requestAnimationFrame(step);
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.1 });
+
+                if (ref.current) observer.observe(ref.current);
+                return () => observer.disconnect();
+            }, [end, duration]);
+
+            return <span ref={ref}>{prefix}{count.toFixed(decimals)}{suffix}</span>;
+        });
+
+        const SafeImage = React.memo(function SafeImage({ src, alt, className, ...props }) {
+            const [error, setError] = useState(false);
+            const fallback = "https://images.unsplash.com/photo-1454165833767-027ffea9e78b?auto=format&fit=crop&w=1200&q=80";
+            return <img src={error ? fallback : src} alt={alt} className={className} onError={() => setError(true)} loading="lazy" decoding="async" {...props} />;
+        });
+
+        const StarRating = React.memo(function StarRating({ count }) {
+            return (
+                <div className="flex gap-1">
+                    {[...Array(5)].map((_, i) => (
+                        <Icon key={i} name="star" size={14} className={`${i < count ? 'text-orange fill-orange' : 'text-slate-200 dark:text-slate-700'} transition-all`} />
+                    ))}
+                </div>
+            );
+        });
+
+        const LogoCliente = React.memo(function LogoCliente({ cliente }) {
+            const [erroLogo, setErroLogo] = useState(false);
+            if (!cliente.logo || erroLogo) {
+                return <span className="text-navy dark:text-white font-black uppercase tracking-[0.2em] text-2xl md:text-4xl italic group-hover:text-orange transition-colors px-4 whitespace-normal text-center">{cliente.name}</span>;
+            }
+            return <img src={cliente.logo} alt={cliente.name} onError={() => setErroLogo(true)} loading="lazy" decoding="async" className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto max-w-[150px] md:max-w-[250px] object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-110" />;
+        });
+
+        const useSwipe = (onSwipeLeft, onSwipeRight, onSwipeDown) => {
+            const touchStart = useRef(null);
+            const touchEnd = useRef(null);
+            const minSwipeDistance = 50;
+
+            const onTouchStart = useCallback((e) => {
+                touchEnd.current = null;
+                touchStart.current = { x: e.targetTouches[0].clientX, y: e.targetTouches[0].clientY };
+            }, []);
+
+            const onTouchMove = useCallback((e) => {
+                touchEnd.current = { x: e.targetTouches[0].clientX, y: e.targetTouches[0].clientY };
+            }, []);
+
+            const onTouchEnd = useCallback(() => {
+                if (!touchStart.current || !touchEnd.current) return;
+                const distanceX = touchStart.current.x - touchEnd.current.x;
+                const distanceY = touchStart.current.y - touchEnd.current.y;
+                const isHorizontalSwipe = Math.abs(distanceX) > Math.abs(distanceY);
+
+                if (isHorizontalSwipe) {
+                    if (Math.abs(distanceX) > minSwipeDistance) distanceX > 0 ? onSwipeLeft?.() : onSwipeRight?.();
+                } else {
+                    if (distanceY < -minSwipeDistance && onSwipeDown) onSwipeDown();
+                }
+            }, [onSwipeLeft, onSwipeRight, onSwipeDown]);
+
+            return { onTouchStart, onTouchMove, onTouchEnd };
+        };
+
+        const FAQItem = React.memo(({ item, index, isActive, onToggle }) => {
+            const handleClick = useCallback(() => onToggle(index), [index, onToggle]);
+            return (
+                <div className={`faq-item border-b border-slate-100 dark:border-white/5 last:border-0 ${isActive ? 'active' : ''}`}>
+                    <button onClick={handleClick} aria-expanded={isActive} aria-controls={`faq-answer-${index}`} aria-label={`Alternar resposta para: ${item.pergunta}`} className="w-full py-6 flex justify-between items-center text-left hover:text-orange transition-colors">
+                        <span className="text-navy dark:text-white font-black text-sm md:text-base uppercase italic tracking-tighter">{item.pergunta}</span>
+                        <Icon name={isActive ? "minus" : "plus"} size={20} className="text-orange shrink-0 ml-4" />
+                    </button>
+                    <div id={`faq-answer-${index}`} className="faq-answer">
+                        <p className="text-slate-500 dark:text-slate-400 text-sm font-medium pb-6 leading-relaxed">{item.resposta}</p>
+                    </div>
+                </div>
+            );
+        });
+
+        function ModalOverlay({ isOpen, onClose, children, title, subtitle, icon, className = "" }) {
+            useEffect(() => {
+                const handleEsc = (e) => { if (e.key === 'Escape') onClose(); };
+                if (isOpen) window.addEventListener('keydown', handleEsc);
+                return () => window.removeEventListener('keydown', handleEsc);
+            }, [isOpen, onClose]);
+
+            if (!isOpen) return null;
+
+            return (
+                <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+                    <div className="absolute inset-0 bg-deepNavy/95 dark:bg-[#070b14]/95 backdrop-blur-xl transition-opacity" onClick={onClose}></div>
+                    <div className={`relative bg-white dark:bg-[#0f1623] rounded-[2.5rem] md:rounded-[3.5rem] w-full max-w-6xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col animate-slide-up border border-white/20 dark:border-white/10 ${className}`}>
+                        <div className="p-6 md:p-10 border-b border-slate-100 dark:border-white/10 flex justify-between items-center bg-white dark:bg-[#0f1623] sticky top-0 z-20 shrink-0">
+                            <div className="text-left">
+                                <h2 className="text-navy dark:text-white text-2xl md:text-4xl font-black tracking-tighter uppercase italic">{title}</h2>
+                                {subtitle && <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-1 italic">{subtitle}</p>}
+                            </div>
+                            <button onClick={onClose} aria-label="Fechar modal" className="text-navy/20 dark:text-white/30 hover:text-orange transition-all p-2 rounded-full hover:bg-slate-50 dark:hover:bg-white/5">
+                                <Icon name="x" size={28} />
+                            </button>
+                        </div>
+                        <div className="p-6 md:p-12 overflow-y-auto flex-grow text-left">
+                            {icon && (
+                                <div className="flex justify-center mb-8">
+                                    <div className="p-5 bg-orange/10 dark:bg-orange/20 rounded-[1.5rem] text-orange">
+                                        <Icon name={icon} size={40} />
+                                    </div>
+                                </div>
+                            )}
+                            <div className="prose prose-slate max-w-none text-slate-600 dark:text-slate-300">
+                                {children}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const App = () => {
+            const [isPlanosOpen, setIsPlanosOpen] = useState(false);
+            const [isVideoOpen, setIsVideoOpen] = useState(false);
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+            const [isGridGalleryOpen, setIsGridGalleryOpen] = useState(false);
+            const [isAppsOpen, setIsAppsOpen] = useState(false);
+            const [activeFaq, setActiveFaq] = useState(null);
+            const [telemetriaImgExpanded, setTelemetriaImgExpanded] = useState(false);
+            const [lightboxState, setLightboxState] = useState({ isOpen: false, index: 0 });
+            const [infoModal, setInfoModal] = useState({ isOpen: false, title: "", content: null, icon: "info", subtitle: "" });
+            
+            // Novos Estados Premium & UX
+            const [isScrolled, setIsScrolled] = useState(false);
+            const [cookiesAccepted, setCookiesAccepted] = useState(true);
+            const [isDarkMode, setIsDarkMode] = useState(false);
+            const [isSubmittingContato, setIsSubmittingContato] = useState(false);
+            const [isSubmittingLead, setIsSubmittingLead] = useState(false);
+            
+            const [language, setLanguage] = useState('PT');
+
+            const t = useCallback((key) => {
+                return TRANSLATIONS[language]?.[key] || TRANSLATIONS['PT'][key] || key;
+            }, [language]);
+
+            // Hook de Dark Mode Initialization
+            useEffect(() => {
+                const isDark = localStorage.getItem('intertrank_theme') === 'dark' || (!('intertrank_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                if (isDark) { document.documentElement.classList.add('dark'); setIsDarkMode(true); }
+            }, []);
+
+            const toggleDarkMode = useCallback(() => {
+                setIsDarkMode(prev => {
+                    const nextMode = !prev;
+                    if (nextMode) { document.documentElement.classList.add('dark'); localStorage.setItem('intertrank_theme', 'dark'); } 
+                    else { document.documentElement.classList.remove('dark'); localStorage.setItem('intertrank_theme', 'light'); }
+                    return nextMode;
+                });
+            }, []);
+
+            // OTIMIZAÇÃO MAXIMA: Hook de Scroll seguro
+            useEffect(() => {
+                const handleScroll = () => {
+                    const scrolled = window.scrollY > 20;
+                    setIsScrolled(prev => prev !== scrolled ? scrolled : prev);
+                };
+                
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                handleScroll();
+                
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            // Hook de Cookies LGPD
+            useEffect(() => {
+                if (!localStorage.getItem('intertrank_cookies_v1')) {
+                    setCookiesAccepted(false);
+                }
+            }, []);
+
+            const acceptCookies = useCallback(() => {
+                localStorage.setItem('intertrank_cookies_v1', 'true');
+                setCookiesAccepted(true);
+            }, []);
+
+            // OTIMIZAÇÃO: IntersectionObserver - Desativa o observer após a primeira animação (poupa CPU)
+            useEffect(() => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target); 
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '50px' });
+                
+                const timeoutId = setTimeout(() => {
+                    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+                }, 100);
+
+                return () => {
+                    clearTimeout(timeoutId);
+                    observer.disconnect();
+                };
+            }, []);
+
+            useEffect(() => {
+                const link = document.getElementById('favicon-link');
+                if (link && CONFIG_SITE.imagens?.favicon) {
+                    link.href = CONFIG_SITE.imagens.favicon;
+                }
+            }, []);
+
+            const nextMedia = useCallback(() => {
+                const total = CONFIG_SITE.galeria?.length || 1;
+                setLightboxState(prev => ({ ...prev, index: (prev.index + 1) % total }));
+            }, []);
+
+            const prevMedia = useCallback(() => {
+                const total = CONFIG_SITE.galeria?.length || 1;
+                setLightboxState(prev => ({ ...prev, index: (prev.index - 1 + total) % total }));
+            }, []);
+
+            const closeLightbox = useCallback(() => setLightboxState(prev => ({ ...prev, isOpen: false })), []);
+            const closeVideo = useCallback(() => setIsVideoOpen(false), []);
+            const closeApps = useCallback(() => setIsAppsOpen(false), []);
+            const handleFaqToggle = useCallback((index) => setActiveFaq(prev => prev === index ? null : index), []);
+
+            useEffect(() => {
+                const handleKeyDown = (e) => {
+                    if (e.key === 'Escape') {
+                        if (lightboxState.isOpen) closeLightbox();
+                        else if (telemetriaImgExpanded) setTelemetriaImgExpanded(false);
+                        else if (isVideoOpen) closeVideo();
+                        else if (isGridGalleryOpen) setIsGridGalleryOpen(false);
+                        else if (isPlanosOpen) setIsPlanosOpen(false);
+                        else if (infoModal.isOpen) setInfoModal(p => ({...p, isOpen: false}));
+                        else if (isMobileMenuOpen) setIsMobileMenuOpen(false);
+                        else if (isAppsOpen) closeApps();
+                    }
+                    if (lightboxState.isOpen) {
+                        if (e.key === 'ArrowRight') nextMedia();
+                        if (e.key === 'ArrowLeft') prevMedia();
+                    }
+                };
+                window.addEventListener('keydown', handleKeyDown, { passive: true });
+                return () => window.removeEventListener('keydown', handleKeyDown);
+            }, [lightboxState.isOpen, telemetriaImgExpanded, isVideoOpen, isGridGalleryOpen, isPlanosOpen, infoModal.isOpen, isMobileMenuOpen, isAppsOpen, nextMedia, prevMedia, closeLightbox, closeVideo, closeApps]);
+
+            const lightboxSwipe = useSwipe(nextMedia, prevMedia, null);
+
+            const getWhatsAppLink = useCallback((mensagemKey) => {
+                const msg = t(mensagemKey) || t('wpNav');
+                return `https://wa.me/${CONFIG_SITE.whatsapp?.numero || ""}?text=${encodeURIComponent(msg)}`;
+            }, [t]);
+
+            const duplicatedClients = useMemo(() => {
+                const list = CONFIG_SITE.clientes || [];
+                return [...list, ...list, ...list, ...list];
+            }, []);
+
+            // Dashboard Components that need `t()`
+            const LiveDashboardComp = React.memo(() => {
+                const [speed, setSpeed] = useState(82);
+                const [latency, setLatency] = useState(12);
+                const [activeCameras, setActiveCameras] = useState(482);
+                
+                useEffect(() => {
+                    const interval = setInterval(() => {
+                        setSpeed(80 + Math.floor(Math.random() * 15));
+                        setLatency(10 + Math.floor(Math.random() * 8));
+                        setActiveCameras(480 + Math.floor(Math.random() * 5));
+                    }, 1500);
+                    return () => clearInterval(interval);
+                }, []);
+
+                return (
+                    <div className="w-full bg-[#00121D] dark:bg-[#0a0f16] rounded-[2.5rem] border border-white/10 shadow-2xl p-6 md:p-10 relative overflow-hidden group mb-16">
+                       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTAgMjBoMjBWMEgweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=')] opacity-50"></div>
+                       <div className="absolute top-0 left-0 w-full h-1 bg-orange/50 shadow-[0_0_20px_rgba(245,130,32,1)] animate-scan-radar"></div>
+                       <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+                           <div className="text-left flex-1 w-full">
+                               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-black uppercase tracking-widest mb-4">
+                                   <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> {t('dashSeguro')}
+                               </div>
+                               <h3 className="text-white text-3xl font-black italic uppercase tracking-tighter">{t('dashPainel')} <span className="text-orange">{t('dashAoVivo')}</span></h3>
+                           </div>
+                           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 w-full md:w-auto">
+                               <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center backdrop-blur-md hover:bg-white/10 transition-colors">
+                                   <span className="text-white/50 text-[9px] font-bold uppercase tracking-widest mb-1 text-center">{t('dashVel')}</span>
+                                   <div className="text-white text-3xl font-mono font-black tracking-tighter">{speed}<span className="text-orange text-sm ml-1">km/h</span></div>
+                               </div>
+                               <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center backdrop-blur-md hover:bg-white/10 transition-colors">
+                                   <span className="text-white/50 text-[9px] font-bold uppercase tracking-widest mb-1 text-center">{t('dashCams')}</span>
+                                   <div className="text-white text-3xl font-mono font-black tracking-tighter">{activeCameras}</div>
+                               </div>
+                               <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center backdrop-blur-md col-span-2 md:col-span-1 hover:bg-white/10 transition-colors">
+                                   <span className="text-white/50 text-[9px] font-bold uppercase tracking-widest mb-1 text-center">{t('dashLat')}</span>
+                                   <div className="text-white text-3xl font-mono font-black tracking-tighter">{latency}<span className="text-orange text-sm ml-1">ms</span></div>
+                               </div>
+                           </div>
+                       </div>
+                    </div>
+                );
+            });
+
+            const ROICalculatorComp = React.memo(() => {
+                const [fleet, setFleet] = useState(15);
+                const fuelSavings = fleet * 450;
+                const maintenanceSavings = fleet * 200;
+                const totalSavings = fuelSavings + maintenanceSavings;
+
+                return (
+                    <div className="bg-white dark:bg-[#0f1623] p-8 md:p-12 rounded-[3rem] shadow-2xl border border-slate-100 dark:border-white/5 text-left mb-20 max-w-5xl mx-auto transition-colors duration-500">
+                        <div className="text-center mb-10">
+                            <span className="text-orange font-black uppercase tracking-[0.3em] text-[10px] mb-3 block">{t('roiSubtitle')}</span>
+                            <h2 className="text-navy dark:text-white text-3xl md:text-5xl font-black uppercase tracking-tighter italic">{t('roiTitle')}</h2>
+                        </div>
+                        <div className="mb-10">
+                            <div className="flex justify-between mb-4">
+                                <span className="text-navy dark:text-white font-bold text-sm uppercase">{t('roiFleet')}</span>
+                                <span className="text-orange font-black text-2xl">{fleet} <span className="text-sm text-slate-400">{t('roiVeh')}</span></span>
+                            </div>
+                            <input type="range" aria-label="Ajustar Tamanho da Frota" min="1" max="500" value={fleet} onChange={(e) => setFleet(parseInt(e.target.value))} className="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer outline-none shadow-inner" />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="p-6 bg-slate-50 dark:bg-[#0a0f16] rounded-2xl border border-slate-100 dark:border-white/5 text-center">
+                                <Icon name="fuel" size={24} className="text-orange mx-auto mb-3" />
+                                <h4 className="text-navy dark:text-white font-black text-[11px] uppercase mb-1">{t('roiFuel')}</h4>
+                                <p className="text-xl font-bold text-slate-500">{language !== 'PT' ? '$' : 'R$'} {fuelSavings.toLocaleString(language === 'PT' ? 'pt-BR' : 'en-US')}<span className="text-[10px]">/mês</span></p>
+                            </div>
+                            <div className="p-6 bg-slate-50 dark:bg-[#0a0f16] rounded-2xl border border-slate-100 dark:border-white/5 text-center">
+                                <Icon name="tool" size={24} className="text-orange mx-auto mb-3" />
+                                <h4 className="text-navy dark:text-white font-black text-[11px] uppercase mb-1">{t('roiMaint')}</h4>
+                                <p className="text-xl font-bold text-slate-500">{language !== 'PT' ? '$' : 'R$'} {maintenanceSavings.toLocaleString(language === 'PT' ? 'pt-BR' : 'en-US')}<span className="text-[10px]">/mês</span></p>
+                            </div>
+                            <div className="p-6 bg-navy text-white rounded-2xl border border-navy shadow-lg text-center transform md:scale-105">
+                                <Icon name="trending-up" size={24} className="text-orange mx-auto mb-3" />
+                                <h4 className="font-black text-[11px] uppercase mb-1">{t('roiRet')}</h4>
+                                <p className="text-2xl font-black text-orange">{language !== 'PT' ? '$' : 'R$'} {totalSavings.toLocaleString(language === 'PT' ? 'pt-BR' : 'en-US')}<span className="text-[10px] text-white/50">/mês</span></p>
+                            </div>
+                        </div>
+                    </div>
+                );
+            });
+
+            const TestimonialCarouselComp = React.memo(() => {
+                const [index, setIndex] = useState(0);
+                const depos = t('depoimentos') || [];
+
+                useEffect(() => {
+                    if (depos.length === 0) return;
+                    const interval = setInterval(() => {
+                        setIndex((prev) => (prev + 1) % depos.length);
+                    }, 6000);
+                    return () => clearInterval(interval);
+                }, [depos.length]);
+
+                if (depos.length === 0) return null;
+                const dep = depos[index];
+
+                return (
+                    <div className="w-full max-w-4xl mx-auto relative overflow-hidden bg-white dark:bg-[#0f1623] rounded-[3rem] p-8 md:p-12 shadow-2xl border border-slate-100 dark:border-white/5 premium-glow-hover transition-all duration-500">
+                        <div key={index} className="carousel-slide-enter-active flex flex-col items-center text-center">
+                            <Icon name="quote" size={48} className="text-orange/20 mb-6" />
+                            <p className="text-slate-600 dark:text-slate-300 text-lg md:text-xl font-medium italic mb-8 leading-relaxed">"{dep.text}"</p>
+                            <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-orange/50 mb-4 shadow-lg">
+                                <SafeImage src={dep.image} alt={dep.name} className="w-full h-full object-cover" />
+                            </div>
+                            <h4 className="text-navy dark:text-white font-black uppercase text-sm tracking-widest">{dep.name}</h4>
+                            <p className="text-orange text-[10px] font-bold uppercase tracking-[0.2em] mt-1 mb-4">{dep.role}</p>
+                            <StarRating count={dep.stars} />
+                        </div>
+                        <div className="flex justify-center gap-2 mt-8">
+                            {depos.map((_, i) => (
+                                <button key={i} aria-label={`Ver depoimento ${i+1}`} onClick={() => setIndex(i)} className={`w-2.5 h-2.5 rounded-full transition-all ${i === index ? 'bg-orange w-6' : 'bg-slate-300 dark:bg-slate-700 hover:bg-orange/50'}`}></button>
+                            ))}
+                        </div>
+                    </div>
+                );
+            });
+
+            // Handlers para os formulários com feedback visual (Aguarde/Processando)
+            const handleContatoSubmit = useCallback((e) => {
+                e.preventDefault();
+                setIsSubmittingContato(true);
+                const nome = e.target.nome?.value || '';
+                const telefone = e.target.telefone?.value || '';
+                const mensagem = e.target.mensagem?.value || '';
+                const textoFinal = `Olá Intertrank! Meu nome é ${nome}.\nTelefone: ${telefone}\n\nMensagem: ${mensagem}`;
+                const url = `https://wa.me/${CONFIG_SITE.whatsapp?.numero || ""}?text=${encodeURIComponent(textoFinal)}`;
+                
+                setTimeout(() => {
+                    window.open(url, '_blank');
+                    setIsSubmittingContato(false);
+                }, 800);
+            }, []);
+
+            const handleLeadSubmit = useCallback((e) => {
+                e.preventDefault();
+                setIsSubmittingLead(true);
+                setTimeout(() => {
+                    window.open(CONFIG_SITE.links_externos?.ebook, '_blank');
+                    setIsSubmittingLead(false);
+                }, 800);
+            }, []);
+
+            const infoData = useMemo(() => ({
+                sobre: { 
+                    title: "Engenharia Intertrank", icon: "users", subtitle: "Portfólio & Visão",
+                    content: (
+                        <div className="space-y-6 text-left">
+                            <p className="text-xl font-black text-navy dark:text-white uppercase italic leading-tight">Sobre a Intertrank: Inteligência em Movimento.</p>
+                            <p>A Intertrank é uma empresa de tecnologia especializada em soluções avançadas de Vídeo Telemetria e Rastreamento Veicular. Nascida com o propósito de transformar a gestão de frotas, unimos hardware de alta performance e softwares inteligentes para entregar o que há de mais moderno em segurança, logística e controle operacional. Diferente do rastreamento convencional, a Intertrank foca na inteligência de dados. Através da nossa tecnologia de vídeo telemetria, oferecemos aos gestores uma visão em tempo real do que acontece dentro e fora dos veículos, permitindo a redução de custos, a prevenção de acidentes e o aumento imediato da produtividade.</p>
+                            <p>Sediada em {CONFIG_SITE.unidades?.sede?.cidade}, um dos principais polos operacionais do país, a Intertrank carrega em seu DNA o rigor técnico e a excelência no atendimento. Nosso compromisso com a ética e a transparência é sólido: operamos em total conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo que as informações de nossos clientes sejam tratadas com o máximo sigilo e segurança cibernética.</p>
+                            <p>Hoje, a Intertrank vive um momento de forte expansão. Além de nossa sede, estamos ampliando nossa presença nacional através da abertura de filiais e parcerias estratégicas. Acreditamos que a tecnologia de ponta deve ser acessível e acompanhada de um suporte local de qualidade. Seja você um gestor em busca de eficiência para sua frota, um profissional talentoso querendo transformar o setor, ou um empreendedor interessado em levar nossa marca para novas regiões, a Intertrank é o seu parceiro de confiança no caminho para o futuro.</p>
+                            <div className="grid grid-cols-2 gap-6 mt-10">
+                                <div className="p-8 bg-slate-50 dark:bg-[#111827] rounded-[2.5rem] border border-slate-100 dark:border-white/5 text-center shadow-sm">
+                                    <div className="text-5xl font-black text-navy dark:text-white leading-none">
+                                        <AnimatedNumber end={50} prefix="+" suffix="k" />
+                                    </div>
+                                    <div className="text-[10px] font-bold uppercase text-orange mt-4 tracking-[0.3em]">Ativos Monitorados</div>
+                                </div>
+                                <div className="p-8 bg-slate-50 dark:bg-[#111827] rounded-[2.5rem] border border-slate-100 dark:border-white/5 text-center shadow-sm">
+                                    <div className="text-5xl font-black text-navy dark:text-white leading-none">
+                                        <AnimatedNumber end={99.9} decimals={1} suffix="%" />
+                                    </div>
+                                    <div className="text-[10px] font-bold uppercase text-orange mt-4 tracking-[0.3em]">Uptime Sistema</div>
+                                </div>
+                            </div>
+                        </div>
+                    )
+                },
+                servicos: {
+                    title: "Ecossistema de Serviços", icon: "layers", subtitle: "Funcionalidades Técnicas",
+                    content: (
+                        <div className="space-y-8 text-left">
+                            <p className="font-black text-navy dark:text-white border-l-8 border-orange pl-6 text-xl italic uppercase tracking-tighter">Funcionalidades Técnicas:</p>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {[
+                                    { t: "Rastreio Real-Time", d: "Localização de precisão militar via satélite com atualização constante." },
+                                    { t: "Bloqueio Remoto App", d: "Comando criptografado para imobilização imediata do motor via smartphone." },
+                                    { t: "Cercas Geográficas", d: "Alertas automáticos de entrada e saída em perímetros definidos." },
+                                    { t: "Botão de Pânico SOS", d: "Sinal prioritário direto para nossa central 24h para intervenção tática." },
+                                    { t: "Histórico de 12 Meses", d: "Relatórios completos de rotas e velocidades armazenados por um ano." },
+                                    { t: "Monitoramento Pet GPS", d: "Coleiras inteligentes certificadas IP67 para localização exata de animais." }
+                                ].map((s, i) => (
+                                    <div key={i} className="p-6 bg-slate-50 dark:bg-[#111827] rounded-[2rem] border border-slate-100 dark:border-white/5 hover:border-orange/40 transition-all shadow-sm">
+                                        <h4 className="font-black text-navy dark:text-white uppercase text-xs mb-3 tracking-widest flex items-center gap-3"><div className="w-2 h-2 rounded-full bg-orange"></div> {s.t}</h4>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">{s.d}</p>
+                                    </div>
+                                ))}
+                            </div>
+                            <button onClick={() => { setInfoModal(p => ({...p, isOpen: false})); setIsGridGalleryOpen(true); }} className="w-full bg-navy dark:bg-white text-white dark:text-navy py-5 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl hover:bg-orange dark:hover:bg-orange transition-all">Ver Galeria Técnica de Operações</button>
+                        </div>
+                    )
+                },
+                lgpd: { 
+                    title: "Governança LGPD", icon: "shield-check", subtitle: "Proteção de Dados",
+                    content: (
+                        <div className="space-y-6 text-sm text-left">
+                            <p className="font-black text-navy dark:text-white text-lg italic">Compromisso de Privacidade e Proteção de Dados - Lei nº 13.709/2018</p>
+                            <p><strong>1. O que coletamos e por quê?</strong> Para prestarmos nossos serviços de rastreamento e telemetria, tratamos dados como: Identificação (Nome, CPF/CNPJ e contato); Localização e Telemetria (Dados gerados pelos dispositivos para segurança patrimonial); Imagens (Vídeo Telemetria processada exclusivamente para análise de incidentes).</p>
+                            <p><strong>2. Como protegemos seus dados?</strong> Utilizamos medidas técnicas e administrativas para impedir acessos não autorizados ou vazamentos. Seus dados são armazenados em ambientes seguros com acesso restrito, utilizando criptografia de 256-bits e servidores isolados em infraestrutura Cloud robusta (Tier III).</p>
+                            <p><strong>3. Com quem compartilhamos?</strong> A Intertrank não comercializa seus dados pessoais. O compartilhamento ocorre apenas com parceiros essenciais para a operação (ex: serviços de nuvem e de disparo de mensagens) que também seguem os mesmos padrões rigorosos de conformidade com a LGPD.</p>
+                            <p><strong>4. Seus Direitos (LGPD):</strong> Garantimos ao titular dos dados o direito de: confirmação de tratamento, acesso aos dados, correção de dados incompletos ou desatualizados, exclusão (observando os prazos legais de retenção) e revogação de consentimento a qualquer momento.</p>
+                            <p><strong>5. Transparência:</strong> O Encarregado pelo Tratamento de Dados Pessoais (DPO) está à disposição. Qualquer solicitação ou dúvida sobre como seus dados são geridos pode ser enviada diretamente para nossa central de atendimento através do e-mail: <strong>{CONFIG_SITE.unidades?.emails?.contato}</strong></p>
+                        </div>
+                    ) 
+                },
+                etica: { 
+                    title: "Canal de Ética", icon: "search", subtitle: "Transparência e Conduta",
+                    content: (
+                        <div className="space-y-6 text-sm text-left">
+                            <p className="italic font-bold">A Intertrank preza pela transparência, honestidade e respeito em todas as suas relações. Disponibilizamos este canal exclusivo para a comunicação segura e confidencial de condutas indevidas ou violações.</p>
+                            <p><strong>O que deve ser relatado aqui?</strong> Situações como: fraudes, desvios de conduta ou corrupção; uso indevido de dados corporativos ou de imagens de telemetria; assédio moral ou discriminação no ambiente de trabalho; descumprimento de normas de segurança e políticas internas.</p>
+                            <p><strong>Garantias ao Relatante:</strong> <br/>
+                               • <strong>Anonimato:</strong> Você não precisa se identificar para fazer uma denúncia.<br/>
+                               • <strong>Confidencialidade:</strong> As informações são tratadas com sigilo absoluto por um comitê independente.<br/>
+                               • <strong>Não Retaliação:</strong> A Intertrank proíbe expressamente qualquer forma de represália contra quem utiliza o canal de boa-fé.
+                            </p>
+                            <p><strong>Como relatar?</strong> Envie seu relato com o máximo de detalhes possível, incluindo datas e evidências (se houver), para o e-mail oficial: <strong>{CONFIG_SITE.unidades?.emails?.etica}</strong></p>
+                        </div>
+                    ) 
+                },
+                trabalhe: { 
+                    title: "Trabalhe Conosco", icon: "briefcase", subtitle: "Faça Parte do Time",
+                    content: (
+                        <div className="text-center space-y-8">
+                            <p className="font-medium text-slate-600 dark:text-slate-300"><strong>Faça parte da nossa história!</strong> Estamos em plena expansão buscando talentos apaixonados por tecnologia e parceiros estratégicos para compor nossas operações nacionais e novas filiais.</p>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                                <div className="p-6 bg-slate-50 dark:bg-[#111827] rounded-2xl border border-slate-100 dark:border-white/5">
+                                    <h5 className="font-black text-navy dark:text-white uppercase text-[10px] mb-2">Técnica & Engenharia</h5>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Instalação e manutenção de sistemas embarcados, MDVR e rastreadores IOT de alta complexidade.</p>
+                                </div>
+                                <div className="p-6 bg-slate-50 dark:bg-[#111827] rounded-2xl border border-slate-100 dark:border-white/5">
+                                    <h5 className="font-black text-navy dark:text-white uppercase text-[10px] mb-2">Comercial B2B</h5>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Vendas corporativas para frotas pesadas, gestão de contratos, parcerias e consultoria logística especializada.</p>
+                                </div>
+                                <div className="p-6 bg-slate-50 dark:bg-[#111827] rounded-2xl border border-slate-100 dark:border-white/5">
+                                    <h5 className="font-black text-navy dark:text-white uppercase text-[10px] mb-2">Central Operacional</h5>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Monitoramento analítico em tempo real, suporte técnico e acionamento tático em caso de sinistro.</p>
+                                </div>
+                            </div>
+                            <div className="p-12 bg-slate-50 dark:bg-[#111827] rounded-[3rem] border border-dashed border-slate-200 dark:border-white/10 shadow-inner mt-8">
+                                <Icon name="mail" className="mx-auto text-orange mb-6" size={48} />
+                                <p className="text-sm font-bold text-navy dark:text-white uppercase tracking-widest mb-2">Envie seu CV com portfólio para:</p>
+                                <a href={`mailto:${CONFIG_SITE.unidades?.emails?.talentos}`} aria-label="Enviar currículo por e-mail" className="font-black text-orange text-xl md:text-2xl tracking-tighter uppercase hover:underline">{CONFIG_SITE.unidades?.emails?.talentos}</a>
+                            </div>
+                        </div>
+                    ) 
+                },
+                contato: {
+                    title: "Consultoria VIP", icon: "phone", subtitle: "Atendimento Especializado 24h",
+                    content: (
+                        <div className="space-y-8 text-left">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                                <div className="bg-slate-50 dark:bg-[#111827] p-6 md:p-8 rounded-[2.5rem] border border-slate-100 dark:border-white/5 shadow-inner flex flex-col h-full">
+                                    <h4 className="text-navy dark:text-white font-black uppercase text-xs mb-6 tracking-widest italic text-center">Mensagem Direta</h4>
+                                    <form className="space-y-4 flex-grow" onSubmit={handleContatoSubmit}>
+                                        <input name="nome" type="text" aria-label="Seu Nome ou Empresa" placeholder="Seu Nome / Empresa" className="w-full bg-white dark:bg-[#0a0f16] border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-navy dark:text-white outline-none focus:border-orange transition-all disabled:opacity-50" required disabled={isSubmittingContato} />
+                                        <input name="telefone" type="tel" aria-label="WhatsApp ou Telefone" placeholder="WhatsApp / Telefone" className="w-full bg-white dark:bg-[#0a0f16] border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-navy dark:text-white outline-none focus:border-orange transition-all disabled:opacity-50" required disabled={isSubmittingContato} />
+                                        <textarea name="mensagem" aria-label="Sua Mensagem" placeholder="Como a Intertrank pode blindar a operação da sua frota hoje?" rows="5" className="w-full bg-white dark:bg-[#0a0f16] border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-navy dark:text-white outline-none resize-none focus:border-orange transition-all disabled:opacity-50" required disabled={isSubmittingContato}></textarea>
+                                        <button type="submit" disabled={isSubmittingContato} className={`w-full bg-orange text-navy py-4 mt-2 rounded-xl font-black uppercase tracking-[0.1em] text-xs shadow-lg transition-all btn-shine ${isSubmittingContato ? 'opacity-70 cursor-not-allowed' : 'active:scale-95 hover:bg-white'}`}>
+                                            {isSubmittingContato ? 'Aguarde...' : 'Falar com Especialista'}
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div className="flex flex-col gap-5">
+                                    <div className="p-6 md:p-8 bg-navy dark:bg-[#111827] text-white rounded-[2.5rem] border border-white/10 shadow-xl relative overflow-hidden">
+                                        <h4 className="text-orange font-black uppercase text-[9px] mb-3 tracking-[0.3em] italic">{CONFIG_SITE.unidades?.sede?.tipo}</h4>
+                                        <p className="text-xl font-black mb-1 uppercase italic tracking-tighter">{CONFIG_SITE.unidades?.sede?.cidade}</p>
+                                        <div className="flex items-start gap-2 mb-3 text-white/50">
+                                            <Icon name="map-pin" size={14} className="shrink-0 mt-0.5" />
+                                            <p className="text-[10px] leading-tight font-medium">{CONFIG_SITE.unidades?.sede?.endereco}</p>
+                                        </div>
+                                        <p className="text-white/60 text-[10px] leading-relaxed font-medium mb-4">{CONFIG_SITE.unidades?.sede?.descricao}</p>
+                                        <div className="flex flex-col gap-2 pt-4 border-t border-white/10">
+                                            <a href={`tel:${CONFIG_SITE.unidades?.sede?.telefone?.replace(/\D/g,'')}`} aria-label="Ligar para Sede Estratégica" className="inline-flex items-center gap-3 text-[10px] font-black text-orange uppercase hover:text-white transition-colors">
+                                                <Icon name="phone" size={18} /> {CONFIG_SITE.unidades?.sede?.telefone} - {CONFIG_SITE.unidades?.sede?.responsavel}
+                                            </a>
+                                            <div className="flex items-center gap-3 mt-2">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                                                <span className="text-[8px] font-black uppercase tracking-widest opacity-80">{CONFIG_SITE.unidades?.sede?.status}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="p-6 md:p-8 bg-white dark:bg-[#111827] border border-slate-100 dark:border-white/5 rounded-[2.5rem] shadow-sm group hover:border-orange transition-all relative">
+                                        <h4 className="text-orange font-black uppercase text-[9px] mb-3 tracking-[0.3em] italic">{CONFIG_SITE.unidades?.operacional?.tipo}</h4>
+                                        <p className="text-navy dark:text-white text-xl font-black mb-1 uppercase italic tracking-tighter">{CONFIG_SITE.unidades?.operacional?.cidade}</p>
+                                        <div className="flex items-start gap-2 mb-3 text-slate-400">
+                                            <Icon name="map-pin" size={14} className="shrink-0 mt-0.5" />
+                                            <p className="text-[10px] leading-tight font-medium">{CONFIG_SITE.unidades?.operacional?.endereco}</p>
+                                        </div>
+                                        <p className="text-slate-400 dark:text-slate-500 text-[10px] font-medium mb-5">{CONFIG_SITE.unidades?.operacional?.descricao}</p>
+                                        <div className="flex flex-col gap-3 pt-4 border-t border-slate-100 dark:border-white/5">
+                                            <a href={`tel:${CONFIG_SITE.unidades?.operacional?.telefone?.replace(/\D/g,'')}`} aria-label="Ligar para Unidade Operacional" className="inline-flex items-center gap-3 text-[10px] font-black text-navy dark:text-white uppercase group-hover:text-orange transition-colors">
+                                                <Icon name="phone" size={18} className="text-orange" /> {CONFIG_SITE.unidades?.operacional?.telefone} - {CONFIG_SITE.unidades?.operacional?.responsavel}
+                                            </a>
+                                            <div className="flex items-center gap-3">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                                                <span className="text-[8px] font-black uppercase tracking-widest text-navy/40 dark:text-white/40">{CONFIG_SITE.unidades?.operacional?.status}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <a href={`mailto:${CONFIG_SITE.unidades?.emails?.contato}`} aria-label="Enviar e-mail para contato" className="p-5 bg-slate-50 dark:bg-[#111827] border border-slate-100 dark:border-white/5 rounded-2xl flex items-center justify-between hover:border-orange transition-all group shadow-sm">
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-10 h-10 bg-orange/10 rounded-full flex items-center justify-center text-orange group-hover:bg-orange group-hover:text-white transition-colors">
+                                                <Icon name="mail" size={18} />
+                                            </div>
+                                            <span className="text-[11px] font-black text-navy dark:text-white uppercase tracking-widest">{CONFIG_SITE.unidades?.emails?.contato}</span>
+                                        </div>
+                                        <Icon name="arrow-right" size={18} className="text-navy/20 dark:text-white/30 group-hover:translate-x-1 group-hover:text-orange transition-all" />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    )
+                },
+                privacidade: { 
+                    title: "Política de Privacidade", icon: "lock", subtitle: "Gestão e Proteção de Dados",
+                    content: (
+                        <div className="space-y-6 text-sm text-left">
+                            <p className="font-black text-navy dark:text-white text-lg italic leading-tight">Na Intertrank, entendemos que os dados de localização e as imagens das frotas são ativos valiosos e sensíveis do seu negócio.</p>
+                            <p>Esta política descreve as nossas práticas rigorosas de proteção. Ao acessar a nossa plataforma ou instalar nossos hardwares (rastreadores e câmeras MDVR), você confia em nós para garantir a segurança dessas informações contra invasões ou perdas.</p>
+                            <p><strong>1. Coleta Consciente:</strong> Coletamos apenas as informações estritamente necessárias para a prestação dos serviços contratados (gestão de segurança e logística). Isso inclui coordenadas de GPS, histórico de ignição/velocidade, e registros em vídeo das câmeras para prevenir incidentes e comprovar ocorrências.</p>
+                            <p><strong>2. Segurança Cibernética em Primeiro Lugar:</strong> A transmissão de dados entre os veículos, os aplicativos móveis e os nossos servidores é feita através de túneis criptografados de ponta a ponta (AES-256). Apenas os administradores de frota autorizados pela sua empresa podem acessar o painel de controle via credenciais blindadas.</p>
+                            <p><strong>3. Armazenamento de Arquivos:</strong> Os dados de telemetria são retidos pelos prazos regulamentares ou de acordo com o plano contratado (ex: histórico de 1 ano), alojados em datacenters redundantes com backup contínuo.</p>
+                            <p><strong>4. Transparência Total (Sem Venda de Dados):</strong> Nenhuma informação de deslocamento, padrões ou rotas da sua frota será comercializada, cedida ou compartilhada com anunciantes ou agentes externos. A confidencialidade do seu modus operandi logístico é sagrada para a Intertrank.</p>
+                        </div>
+                    ) 
+                },
+                termos: { 
+                    title: "Termos e Condições", icon: "file-text", subtitle: "Regras de Utilização do Portal e Serviços",
+                    content: (
+                        <div className="space-y-6 text-sm text-left">
+                           <p className="font-black text-navy dark:text-white text-lg italic leading-tight">Termos e Condições de Uso - Intertrank Tecnologia em Rastreamento LTDA</p>
+                           <p><strong>1. Objeto:</strong> A Intertrank atua com excelência no provimento de serviços de rastreamento veicular, gestão de frotas e vídeo telemetria avançada. Este documento rege a utilização das nossas plataformas web e mobile pelos contratantes.</p>
+                           <p><strong>2. Responsabilidades do Contratante:</strong> O usuário e os gestores da frota comprometem-se a fornecer informações verdadeiras no cadastro, guardar em segurança suas senhas de acesso e instruir seus motoristas sobre a presença e funcionalidade dos equipamentos (em atendimento às normas trabalhistas vigentes).</p>
+                           <p><strong>3. Uso Adequado da Plataforma:</strong> Fica expressamente proibido o uso dos aplicativos e do sistema web da Intertrank para finalidades ilícitas, perseguição ilegal ou quebra de privacidade não autorizada por lei.</p>
+                           <p><strong>4. Propriedade Intelectual:</strong> Todo o código-fonte, marcas, logotipos, layouts, e arquiteturas de software aqui apresentados são propriedade exclusiva da Intertrank, sendo vedada qualquer cópia, engenharia reversa ou reprodução sem autorização expressa.</p>
+                           <p><strong>5. Limitação de Responsabilidade Operacional:</strong> A Intertrank fornece ferramentas de altíssima precisão para gestão e apoio tático na segurança de ativos. Contudo, nossos serviços de monitoramento não configuram e não substituem apólices de seguro contra roubo, furto, colisão ou danos a terceiros.</p>
+                           <p><strong>6. Legislação e Foro:</strong> Estes termos são regidos pelas leis da República Federativa do Brasil. Para dirimir quaisquer litígios, fica eleito o foro da Comarca do Estado do Rio de Janeiro.</p>
+                        </div>
+                    ) 
+                }
+            }), [t, isSubmittingContato, handleContatoSubmit]);
+
+            const openInfo = useCallback((type) => {
+                if (infoData[type]) {
+                    setInfoModal({ isOpen: true, ...infoData[type] });
+                }
+            }, [infoData]);
+
+            const handleNav = useCallback((index) => {
+                const navKeys = ['inicio', 'servicos', 'galeria', 'aplicativos', 'sobre', 'contato'];
+                const key = navKeys[index];
+                
+                if (key === 'inicio') window.scrollTo({ top: 0, behavior: 'smooth' });
+                else if (key === 'galeria') setIsGridGalleryOpen(true);
+                else if (key === 'aplicativos') setIsAppsOpen(true);
+                else openInfo(key);
+                
+                setIsMobileMenuOpen(false);
+            }, [openInfo]);
+
+            useEffect(() => {
+                const isAnyModalOpen = isPlanosOpen || infoModal.isOpen || isVideoOpen || isMobileMenuOpen || isGridGalleryOpen || lightboxState.isOpen || isAppsOpen || telemetriaImgExpanded;
+                document.body.classList.toggle('no-scroll', isAnyModalOpen);
+            }, [isPlanosOpen, infoModal.isOpen, isVideoOpen, isMobileMenuOpen, isGridGalleryOpen, lightboxState.isOpen, isAppsOpen, telemetriaImgExpanded]);
+
+            return (
+                <div className="min-h-screen bg-white dark:bg-[#070b14] relative transition-colors duration-500">
+                    
+                    {/* NAVBAR SMART COM TRANSIÇÃO ULTRA-SUAVE & LANGUAGE SELECTOR */}
+                    <nav className={`fixed top-0 w-full z-[1100] transition-all duration-500 ease-in-out border-b ${isMobileMenuOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'} ${isScrolled ? 'bg-white/95 dark:bg-[#070b14]/95 backdrop-blur-md shadow-lg border-black/5 dark:border-white/5' : 'bg-white/0 dark:bg-white/0 backdrop-blur-none border-transparent'}`}>
+                        <div className={`max-w-7xl mx-auto px-6 flex justify-between items-center transition-all duration-500 ease-in-out ${isScrolled ? 'h-16' : 'h-24'}`}>
+                            <div className="flex items-center gap-4 cursor-pointer group" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+                                <div className={`bg-navy rounded-lg shadow-md flex items-center justify-center overflow-hidden transition-all duration-700 ease-in-out group-hover:scale-105`} style={{ width: isScrolled ? "36px" : (CONFIG_SITE.imagens?.logo_largura_nav || "44px"), height: isScrolled ? "36px" : (CONFIG_SITE.imagens?.logo_altura_nav || "44px") }}>
+                                    <SafeImage src={CONFIG_SITE.imagens?.logo} alt="Logo" className="w-full h-full object-contain" />
+                                </div>
+                                <div className="flex flex-col text-left">
+                                    <span className="text-xl md:text-2xl font-black tracking-tighter uppercase leading-none transition-all duration-700">
+                                        <span className={isScrolled ? "logo-shine-text-navy" : "text-white"}>INTER</span><span className={`logo-shine-text-orange ${isScrolled ? '' : 'drop-shadow-md'}`}>TRANK</span>
+                                    </span>
+                                    <div className="flex flex-col text-left">
+                                        <span className={`text-[8px] font-bold text-orange tracking-[0.4em] uppercase pt-1 leading-none text-left transition-all duration-700 ${isScrolled ? '' : 'drop-shadow-md'}`}>Vídeo Telemetria</span>
+                                        <span className={`text-[7px] font-medium uppercase tracking-tighter mt-0.5 hidden lg:block italic leading-none transition-colors duration-700 ${isScrolled ? 'text-navy/50 dark:text-white/60' : 'text-white/80'}`}>{t('soluInteligentes')}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="hidden lg:flex items-center space-x-6">
+                                {/* O mapeamento passa sempre o INDEX para funcionar com qualquer idioma */}
+                                {t('nav').map((itemName, index) => (
+                                    <button key={index} onClick={() => handleNav(index)} className={`text-[9px] font-black uppercase tracking-[0.3em] transition-all duration-500 hover:text-orange ${isScrolled ? 'text-navy/70 dark:text-white/70' : 'text-white drop-shadow-sm hover:-translate-y-0.5'}`}>{itemName}</button>
+                                ))}
+                                
+                                <div className={`flex items-center gap-1 p-1 rounded-lg transition-all ${isScrolled ? 'bg-slate-100 dark:bg-white/10' : 'bg-white/20 backdrop-blur-md'}`}>
+                                    {['PT', 'EN', 'ES'].map(lang => (
+                                        <button key={lang} aria-label={`Alterar idioma para ${lang}`} onClick={() => setLanguage(lang)} className={`text-[8px] font-black px-2 py-1 rounded transition-colors ${language === lang ? 'bg-orange text-white' : (isScrolled ? 'text-navy dark:text-white hover:text-orange' : 'text-white hover:text-orange')}`}>{lang}</button>
+                                    ))}
+                                </div>
+
+                                <button onClick={toggleDarkMode} aria-label={isDarkMode ? "Desativar modo escuro" : "Ativar modo escuro"} className={`p-2 rounded-lg active:scale-95 transition-all duration-500 flex items-center justify-center ${isScrolled ? 'text-navy/60 dark:text-white/70 hover:bg-slate-100 dark:hover:bg-white/10' : 'text-white hover:bg-white/20 backdrop-blur-md'}`}>
+                                    <Icon name={isDarkMode ? "sun" : "moon"} size={18} />
+                                </button>
+                                <a href={getWhatsAppLink('wpNav')} target="_blank" rel="noopener noreferrer" className={`bg-orange text-navy px-8 py-3 rounded-xl font-black text-[9px] uppercase transition-all duration-500 active:scale-95 btn-shine ml-2 ${isScrolled ? 'shadow-[0_5px_15px_rgba(245,130,32,0.4)] hover:bg-navy hover:text-white dark:hover:bg-white dark:hover:text-navy' : 'shadow-lg hover:bg-white hover:text-navy'}`}>{t('reqTest')}</a>
+                            </div>
+                            <div className="lg:hidden flex items-center gap-3">
+                                <button onClick={toggleDarkMode} aria-label={isDarkMode ? "Desativar modo escuro" : "Ativar modo escuro"} className={`p-2 rounded-lg active:scale-95 transition-all duration-500 flex items-center justify-center ${isScrolled ? 'text-navy dark:text-white hover:bg-slate-100 dark:hover:bg-white/10' : 'text-white hover:bg-white/20 backdrop-blur-md'}`}>
+                                    <Icon name={isDarkMode ? "sun" : "moon"} size={20} />
+                                </button>
+                                <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Abrir menu de navegação" className={`p-2.5 rounded-lg active:scale-95 transition-all duration-500 flex items-center justify-center ${isScrolled ? 'bg-navy text-white' : 'bg-white/20 text-white backdrop-blur-md border border-white/20'}`}><Icon name="menu" size={20}/></button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* MOBILE MENU */}
+                    <div className={`fixed inset-0 z-[1200] premium-menu transition-all duration-700 ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+                        <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Fechar menu de navegação" className="absolute top-8 right-8 text-white/40 hover:text-white transition-all p-3"><Icon name="x" size={40} /></button>
+                        <div className="h-full flex flex-col items-center justify-center space-y-6 p-10 text-center">
+                            {t('nav').map((itemName, index) => (
+                                <button key={index} onClick={() => handleNav(index)} className="text-white text-4xl font-black hover:text-orange transition-all tracking-tighter uppercase italic">{itemName}</button>
+                            ))}
+                            <div className="flex gap-4 mt-8">
+                                {['PT', 'EN', 'ES'].map(lang => (
+                                    <button key={lang} aria-label={`Alterar idioma para ${lang}`} onClick={() => setLanguage(lang)} className={`text-xl font-black px-4 py-2 rounded-xl transition-colors ${language === lang ? 'bg-orange text-navy' : 'text-white hover:text-orange border border-white/20'}`}>{lang}</button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    <main>
+                        {/* HERO SECTION */}
+                        <section id="home" className="relative min-h-[85vh] flex items-center bg-deepNavy dark:bg-[#03060c] overflow-hidden pt-16">
+                            <div className="absolute inset-0 z-0 bg-deepNavy dark:bg-[#03060c]">
+                                <video src={CONFIG_SITE.imagens?.video_fundo_hero} autoPlay loop muted playsInline disablePictureInPicture disableRemotePlayback className="w-full h-full object-cover animate-fade-in opacity-50 dark:opacity-30"></video>
+                                <div className="absolute inset-0 hero-gradient z-10 pointer-events-none transition-colors duration-500"></div>
+                                <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9InRyYW5zcGFyZW50Ii8+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xNSkiLz48L3N2Zz4=')] z-10 pointer-events-none opacity-80 dark:opacity-40 transition-opacity"></div>
+                            </div>
+                            <div className="relative z-20 max-w-7xl mx-auto px-6 lg:px-12 w-full py-12">
+                                <div className="max-w-4xl p-6 md:p-10 lg:p-12 glass-panel rounded-[3rem] md:rounded-[4rem] animate-fade-in shadow-2xl border border-white/5 text-left">
+                                    <div className="inline-flex items-center gap-3 bg-orange/10 border border-orange/20 text-orange px-5 py-2 rounded-full text-[9px] font-black uppercase mb-8 tracking-widest text-left"><Icon name="award" size={12} /> {t('heroBadge')}</div>
+                                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[0.95] tracking-tighter mb-8 uppercase italic text-left">{t('heroTitle1')} <span className="text-gradient-premium">{t('heroTitle2')}</span></h1>
+                                    <p className="text-base md:text-xl text-white/70 mb-10 max-w-xl leading-relaxed font-medium text-left">{t('heroDesc')}</p>
+                                    <div className="flex flex-col sm:flex-row gap-5">
+                                        <a href={getWhatsAppLink('wpNav')} target="_blank" rel="noopener noreferrer" className="btn-shine bg-orange text-navy px-10 py-5 rounded-2xl font-black text-sm shadow-[0_10px_30px_-10px_rgba(245,130,32,0.8)] flex items-center justify-center gap-3 hover:bg-white transition-all active:scale-95">{t('reqTest')} <Icon name="arrow-right" size={20} /></a>
+                                        <button onClick={() => setIsPlanosOpen(true)} className="border-2 border-white/20 text-white px-10 py-5 rounded-2xl font-black text-sm backdrop-blur-xl hover:bg-white/10 transition-all uppercase tracking-widest active:scale-95">{t('ctaPlanos')}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-16 md:py-20 bg-white dark:bg-[#070b14] border-b border-slate-50 dark:border-white/5 overflow-hidden reveal transition-colors duration-500">
+                            <div className="max-w-7xl mx-auto px-6 mb-12 text-center lg:text-left">
+                                <span className="text-orange font-black tracking-[0.4em] uppercase text-[9px] italic">{t('clientes')}</span>
+                            </div>
+                            <div className="relative flex">
+                                <div className="flex animate-marquee whitespace-nowrap gap-20 lg:gap-32 items-center">
+                                    {duplicatedClients.map((c, i) => (
+                                        <div key={c.name + i} className="shrink-0 flex items-center justify-center px-4 opacity-80 hover:opacity-100 transition-all duration-300 cursor-default group">
+                                            <LogoCliente cliente={c} />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-20 bg-slate-50 dark:bg-[#0a0f18] transition-colors duration-500 relative overflow-hidden reveal">
+                            <div className="max-w-7xl mx-auto px-6">
+                                <LiveDashboardComp t={t} />
+                            </div>
+                        </section>
+
+                        <section className="py-24 bg-white dark:bg-[#070b14] border-y border-slate-50 dark:border-white/5 transition-colors duration-500 reveal">
+                            <div className="max-w-7xl mx-auto px-6">
+                                <div className="text-center mb-16">
+                                    <span className="text-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block italic">{t('whyChooseUs')}</span>
+                                    <h2 className="text-navy dark:text-white text-4xl md:text-5xl font-black tracking-tighter leading-tight italic uppercase text-center">{t('whyChooseTitle1')} <span className="text-gradient-premium">{t('whyChooseTitle2')}</span></h2>
+                                    <p className="mt-6 text-slate-500 dark:text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">{t('whyChooseDesc')}</p>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                                    {[
+                                        { icon: "cpu", title: t('feat1Title'), desc: t('feat1Desc') },
+                                        { icon: "shield-alert", title: t('feat2Title'), desc: t('feat2Desc') },
+                                        { icon: "lock", title: t('feat3Title'), desc: t('feat3Desc') },
+                                        { icon: "layers", title: t('feat4Title'), desc: t('feat4Desc') },
+                                    ].map((feat, i) => (
+                                        <div key={i} className={`bg-slate-50 dark:bg-[#0f1623] p-8 rounded-[2.5rem] border border-slate-100 dark:border-white/5 shadow-sm hover:border-orange/30 group premium-glow-hover transition-all duration-500 reveal reveal-delay-${i+1} text-left`}>
+                                            <div className="w-14 h-14 bg-white dark:bg-[#1a2235] rounded-2xl flex items-center justify-center text-navy dark:text-white mb-6 group-hover:scale-110 group-hover:text-orange transition-all shadow-md">
+                                                <Icon name={feat.icon} size={28} />
+                                            </div>
+                                            <h3 className="text-navy dark:text-white text-lg font-black italic uppercase mb-3 tracking-wide">{feat.title}</h3>
+                                            <p className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-relaxed">{feat.desc}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-20 bg-slate-50 dark:bg-[#0a0f18] relative overflow-hidden border-y border-slate-100 dark:border-white/5 text-center transition-colors duration-500">
+                            <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+                                <div className="text-center mb-16 reveal">
+                                    <span className="text-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block italic">{t('ecoBadge')}</span>
+                                    <h2 className="text-navy dark:text-white text-4xl md:text-5xl font-black tracking-tighter leading-tight">{t('ecoTitle')}</h2>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+                                    {(t('ecoCards') || []).map((s, i) => (
+                                        <div key={i} className={`bg-white dark:bg-[#0f1623] p-6 rounded-[2.5rem] border border-slate-100 dark:border-white/5 group premium-glow-hover transition-all duration-500 shadow-sm text-left reveal reveal-delay-${(i%5)+1}`}>
+                                            <div className="w-12 h-12 bg-orange/10 dark:bg-orange/20 rounded-xl flex items-center justify-center text-orange mb-6 group-hover:bg-orange group-hover:text-white transition-colors shadow-sm"><Icon name={s.i} size={24} /></div>
+                                            <h3 className="text-navy dark:text-white group-hover:text-orange text-lg font-black mb-3 italic uppercase transition-colors">{s.t}</h3>
+                                            <p className="text-slate-500 dark:text-slate-400 text-[10px] leading-relaxed font-medium">{s.d}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-24 bg-white dark:bg-[#070b14] border-y border-slate-50 dark:border-white/5 relative overflow-hidden transition-colors duration-500">
+                            <div className="max-w-7xl mx-auto px-6">
+                                <div className="text-center mb-16 reveal">
+                                    <span className="text-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block italic">{t('onboarding')}</span>
+                                    <h2 className="text-navy dark:text-white text-4xl md:text-5xl font-black tracking-tighter italic uppercase">{t('etapas')}</h2>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                    {(t('instrucoes_app') || []).map((step, i) => (
+                                        <div key={i} className={`bg-slate-50 dark:bg-[#0f1623] p-10 rounded-[3rem] border border-slate-100 dark:border-white/5 shadow-sm relative group premium-glow-hover transition-all duration-500 reveal reveal-delay-${i+1}`}>
+                                            <div className="w-16 h-16 bg-orange/10 dark:bg-orange/20 rounded-2xl flex items-center justify-center text-orange mb-8 group-hover:bg-orange group-hover:text-white transition-all shadow-sm">
+                                                <Icon name={step.icone} size={32} />
+                                            </div>
+                                            <h3 className="text-navy dark:text-white text-xl font-black italic uppercase mb-4">{step.passo}</h3>
+                                            <p className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-relaxed">{step.descricao}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section className="py-20 md:py-32 bg-white dark:bg-[#070b14] overflow-hidden text-left reveal transition-colors duration-500">
+                            <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                                <div className="relative order-2 lg:order-1">
+                                    <div className="relative rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl border-[8px] border-slate-50 dark:border-[#0f1623] z-10 transition-colors duration-500">
+                                        <video src={CONFIG_SITE.imagens?.videotelemetria_video} autoPlay loop muted playsInline disablePictureInPicture disableRemotePlayback className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-700"></video>
+                                    </div>
+                                    <div className="absolute -bottom-4 -right-2 lg:-bottom-6 lg:-right-6 w-1/2 lg:w-2/5 rounded-[2rem] overflow-hidden shadow-xl border-[6px] border-slate-50 dark:border-[#0f1623] z-20 transform hover:-translate-y-2 transition-all duration-500 cursor-pointer group" onClick={() => setTelemetriaImgExpanded(true)}>
+                                        <SafeImage src={CONFIG_SITE.imagens?.videotelemetria_foto} alt="Videotelemetria" className="w-full aspect-[4/3] object-cover" />
+                                        <div className="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                            <div className="w-12 h-12 bg-orange text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(245,130,32,0.8)] transform scale-90 group-hover:scale-100 transition-transform"><Icon name="zoom-in" size={24} /></div>
+                                        </div>
+                                    </div>
+                                    <div className="absolute top-1/4 -left-10 w-64 h-64 bg-orange/10 blur-[80px] rounded-full pointer-events-none z-0"></div>
+                                </div>
+                                <div className="order-1 lg:order-2 space-y-10">
+                                    <div className="text-left">
+                                        <span className="text-orange font-black uppercase text-[10px] mb-4 block tracking-[0.5em] italic text-left">{t('vtBadge')}</span>
+                                        <h2 className="text-navy dark:text-white text-4xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tighter leading-[1.1] uppercase italic text-left">{t('vtTitle1')} <br/>{t('vtTitle2')}</h2>
+                                        <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-base md:text-lg font-medium max-w-lg text-left">{t('vtDesc')}</p>
+                                    </div>
+                                    <ul className="space-y-5">
+                                        {(t('vtList') || []).map((item, idx) => (
+                                            <li key={idx} className="flex items-start gap-4 text-sm font-bold text-navy dark:text-white">
+                                                <div className="w-8 h-8 rounded-full bg-orange/10 dark:bg-orange/20 flex items-center justify-center text-orange shrink-0 mt-0.5"><Icon name="check" size={16} /></div>
+                                                <span className="leading-relaxed">{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="black" className="py-20 md:py-24 bg-deepNavy dark:bg-[#03060c] text-white relative border-y border-white/5 text-left reveal transition-colors duration-500">
+                            <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                                <div className="lg:w-1/2">
+                                    <span className="text-orange font-black uppercase text-[10px] mb-4 block tracking-[0.5em] italic">{t('blBadge')}</span>
+                                    <h2 className="text-5xl md:text-6xl font-black mb-10 tracking-tighter leading-none uppercase italic">{t('blTitle1')} <br/><span className="text-gradient-premium">{t('blTitle2')}</span></h2>
+                                    <div className="space-y-6">
+                                        {(t('blList') || []).map((item, idx) => (
+                                            <div key={idx} className="flex gap-5 group">
+                                                <div className="shrink-0 w-12 h-12 rounded-xl bg-orange flex items-center justify-center text-navy shadow-[0_5px_15px_rgba(245,130,32,0.4)] transition-transform group-hover:scale-110"><Icon name={item.i} size={22} /></div>
+                                                <div className="text-left">
+                                                    <h4 className="text-lg font-black mb-1 uppercase tracking-widest text-left">{item.t}</h4>
+                                                    <p className="text-white/40 text-[10px] leading-relaxed font-medium text-left">{item.d}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                        <button onClick={() => setIsGridGalleryOpen(true)} className="mt-6 border border-orange text-orange px-8 py-4 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-orange hover:text-navy transition-all active:scale-95 shadow-[0_0_15px_rgba(245,130,32,0.2)]">{t('blBtn')}</button>
+                                    </div>
+                                </div>
+                                <div className="lg:w-1/2 w-full">
+                                    <div className="relative p-2 bg-white/5 rounded-[3rem] border border-white/10 shadow-3xl overflow-hidden group">
+                                        <SafeImage src={CONFIG_SITE.imagens?.black_dash} className="rounded-[2.5rem] opacity-90 w-full grayscale group-hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100" alt="Black Dash" />
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-20 md:py-32 bg-white dark:bg-[#070b14] overflow-hidden border-b border-slate-50 dark:border-white/5 text-left reveal transition-colors duration-500">
+                            <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                                <div className="order-2 lg:order-1 space-y-12">
+                                    <div className="text-left">
+                                        <span className="text-orange font-black uppercase text-[10px] mb-4 block tracking-[0.5em] italic text-left">{t('hwBadge')}</span>
+                                        <h2 className="text-navy dark:text-white text-4xl md:text-6xl font-black mb-6 tracking-tighter leading-[0.9] uppercase italic text-left">{t('hwTitle1')} <br/>{t('hwTitle2')}</h2>
+                                        <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-lg font-medium max-w-lg text-left">{t('hwDesc')}</p>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12">
+                                        <div className="border-l-4 border-slate-200 dark:border-white/10 pl-6 group hover:border-orange transition-all duration-300">
+                                            <Icon name="cpu" size={32} className="text-orange mb-4 transition-transform group-hover:rotate-12" />
+                                            <h4 className="text-navy dark:text-white font-black text-lg uppercase mb-1 italic text-left">{t('hwF1T')}</h4>
+                                            <p className="text-slate-400 dark:text-slate-500 text-xs font-medium leading-relaxed text-left">{t('hwF1D')}</p>
+                                        </div>
+                                        <div className="border-l-4 border-slate-200 dark:border-white/10 pl-6 group hover:border-orange transition-all duration-300">
+                                            <Icon name="wifi" size={32} className="text-orange mb-4 transition-transform group-hover:rotate-12" />
+                                            <h4 className="text-navy dark:text-white font-black text-lg uppercase mb-1 italic text-left">{t('hwF2T')}</h4>
+                                            <p className="text-slate-400 dark:text-slate-500 text-xs font-medium leading-relaxed text-left">{t('hwF2D')}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="relative order-1 lg:order-2">
+                                    <div className="relative p-2 bg-slate-50 dark:bg-[#0f1623] rounded-[4rem] border border-slate-100 dark:border-white/5 shadow-2xl group overflow-visible hover:border-orange/30 transition-colors duration-500">
+                                        <video src={CONFIG_SITE.imagens?.video_status_ativo} autoPlay loop muted playsInline disablePictureInPicture disableRemotePlayback className="w-full h-full object-cover aspect-video rounded-[3.5rem] transition-all duration-1000 transform group-hover:scale-105 shadow-inner"></video>
+                                        <div className="absolute -bottom-8 md:-bottom-12 inset-x-4 md:inset-x-8 tech-metrics-card backdrop-blur-3xl p-6 md:p-8 rounded-[3rem] flex flex-row justify-between items-center text-white transition-all duration-500 z-30 shadow-[0_30px_60px_-12px_rgba(0,0,0,0.8)]">
+                                            <div className="flex items-center gap-6">
+                                                <div className="relative flex h-4 w-4">
+                                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                                    <span className="relative inline-flex rounded-full h-4 w-4 bg-green-500 shadow-[0_0_15px_rgba(34,197,94,1)]"></span>
+                                                </div>
+                                                <div className="text-left">
+                                                    <p className="text-[8px] font-black uppercase opacity-60 tracking-[0.3em] mb-1 text-left">{t('hwStatus')}</p>
+                                                    <p className="text-base md:text-lg font-black uppercase italic leading-none tracking-tight font-mono text-left">{t('hwStatusVal')}</p>
+                                                </div>
+                                            </div>
+                                            <div className="text-right border-l border-white/20 pl-6 md:pl-10">
+                                                <p className="text-[8px] font-black uppercase opacity-60 tracking-[0.3em] mb-1">{t('hwResp')}</p>
+                                                <p className="text-2xl md:text-3xl font-black text-orange uppercase italic leading-none tracking-tighter font-mono text-right">0.05ms</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="absolute -z-10 -bottom-16 -right-16 w-80 h-80 bg-orange/10 blur-[120px] rounded-full pointer-events-none"></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-24 bg-slate-50 dark:bg-[#0a0f18] border-y border-slate-100 dark:border-white/5 transition-colors duration-500 reveal">
+                            <div className="max-w-7xl mx-auto px-6">
+                                <ROICalculatorComp t={t} language={language} />
+                            </div>
+                        </section>
+
+                        <section className="py-24 bg-white dark:bg-[#070b14] border-y border-slate-50 dark:border-white/5 transition-colors duration-500">
+                            <div className="max-w-7xl mx-auto px-6">
+                                <div className="text-center mb-16 reveal">
+                                    <span className="text-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block italic">{t('depoimentosSub')}</span>
+                                    <h2 className="text-navy dark:text-white text-4xl md:text-5xl font-black tracking-tighter leading-tight italic uppercase text-center">{t('depoimentosTitle')} <br/><span className="text-gradient-premium">{t('depoimentosTitle2')}</span></h2>
+                                </div>
+                                <div className="reveal reveal-delay-1">
+                                    <TestimonialCarouselComp t={t} />
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-20 bg-slate-50 dark:bg-[#0a0f18] text-center reveal transition-colors duration-500">
+                            <div className="max-w-5xl mx-auto px-6">
+                                <div className="text-center mb-12">
+                                    <span className="text-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block italic">{t('demoBadge')}</span>
+                                    <h2 className="text-navy dark:text-white text-4xl md:text-5xl font-black tracking-tighter italic uppercase text-center">{t('demoTitle')}</h2>
+                                </div>
+                                <div className="relative rounded-[2.5rem] md:rounded-[3rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] border-[10px] border-white dark:border-[#0f1623] bg-black aspect-video transition-transform hover:scale-[1.01] hover:border-orange/20 duration-500">
+                                    <video src={CONFIG_SITE.imagens?.video_demonstracao} autoPlay loop controls playsInline disablePictureInPicture className="w-full h-full object-cover"></video>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-24 bg-white dark:bg-[#070b14] border-y border-slate-50 dark:border-white/5 reveal transition-colors duration-500">
+                            <div className="max-w-4xl mx-auto px-6">
+                                <div className="text-center mb-16">
+                                    <span className="text-orange font-black tracking-[0.4em] uppercase text-[10px] mb-4 block italic">{t('faqBadge')}</span>
+                                    <h2 className="text-navy dark:text-white text-4xl md:text-5xl font-black tracking-tighter leading-tight italic uppercase text-center">{t('faqTitle1')} <span className="text-orange">{t('faqTitle2')}</span></h2>
+                                </div>
+                                <div className="bg-slate-50/50 dark:bg-white/5 rounded-[3rem] border border-slate-100 dark:border-white/10 p-8 md:p-12 shadow-inner">
+                                    {(t('faq') || []).map((item, index) => (
+                                        <FAQItem key={index} index={index} item={item} isActive={activeFaq === index} onToggle={handleFaqToggle} />
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="py-20 md:py-24 bg-deepNavy dark:bg-[#03060c] relative overflow-hidden text-center reveal transition-colors duration-500">
+                            <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-10 relative z-10 text-center">
+                                {(t('metrics') || []).map((s, i) => (
+                                    <div key={i} className="group transition-transform hover:-translate-y-2">
+                                        <div className="text-orange mb-5 flex justify-center transition-transform group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(245,130,32,0.8)]"><Icon name={s.i} size={32} /></div>
+                                        <div className="text-4xl md:text-6xl font-black text-white italic mb-3 transition-transform leading-none text-center">
+                                            <AnimatedNumber end={i===0?50:i===1?1.5:i===2?24:30} prefix={i===3?"-":i===0?"+":""} suffix={i===0?"k":i===1?"k+":i===2?"/7":"%"} decimals={i===1?1:0} />
+                                        </div>
+                                        <div className="text-[9px] font-black uppercase tracking-[0.3em] text-white/40 leading-relaxed text-center">{s.l}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        {/* SECÇÃO CAPTURA DE LEADS / E-BOOK COM ACESSIBILIDADE */}
+                        <section className="py-24 bg-slate-50 dark:bg-[#0a0f18] border-t border-slate-100 dark:border-white/5 transition-colors duration-500 reveal">
+                            <div className="max-w-6xl mx-auto px-6">
+                                <div className="bg-navy dark:bg-[#0f1623] rounded-[3.5rem] p-8 md:p-16 flex flex-col md:flex-row items-center gap-12 shadow-2xl relative overflow-hidden border border-navy dark:border-white/10">
+                                    <div className="absolute top-0 right-0 w-64 h-64 bg-orange/20 blur-[100px] rounded-full"></div>
+                                    <div className="md:w-1/2 relative z-10 text-left">
+                                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange/10 border border-orange/20 text-orange text-[10px] font-black uppercase tracking-widest mb-6">
+                                            <Icon name="book" size={14} /> {t('leadMaterial')}
+                                        </div>
+                                        <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase italic mb-6 leading-tight">{t('leadTitle')}</h2>
+                                        <p className="text-white/70 font-medium mb-8 leading-relaxed text-sm md:text-base">{t('leadSubtitle')}</p>
+                                        
+                                        <form className="space-y-4" onSubmit={handleLeadSubmit}>
+                                            <input type="email" aria-label={t('leadEmail')} placeholder={t('leadEmail')} className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm font-medium text-white outline-none focus:border-orange transition-all placeholder:text-white/30 disabled:opacity-50" required disabled={isSubmittingLead} />
+                                            <input type="tel" aria-label={t('leadFrota')} placeholder={t('leadFrota')} className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm font-medium text-white outline-none focus:border-orange transition-all placeholder:text-white/30 disabled:opacity-50" required disabled={isSubmittingLead} />
+                                            <button type="submit" disabled={isSubmittingLead} className={`w-full bg-orange text-navy py-4 rounded-xl font-black uppercase tracking-widest text-xs shadow-lg transition-all btn-shine ${isSubmittingLead ? 'opacity-70 cursor-not-allowed' : 'hover:bg-white active:scale-95'}`}>
+                                                {isSubmittingLead ? 'Aguarde...' : t('leadBtn')}
+                                            </button>
+                                        </form>
+                                        <p className="text-white/30 text-[9px] uppercase tracking-widest font-bold mt-4">{t('leadLgpd')}</p>
+                                    </div>
+                                    <div className="md:w-1/2 w-full flex justify-center relative z-10">
+                                        <div className="relative w-64 h-80 bg-gradient-to-br from-slate-800 to-[#001D2E] border-4 border-slate-700 rounded-lg shadow-[20px_20px_50px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center p-6 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                                            <div className="absolute left-4 top-0 bottom-0 w-1 bg-white/10"></div>
+                                            <SafeImage src={CONFIG_SITE.imagens?.logo} className="w-16 mb-6 opacity-80" alt="Logo Intertrank" />
+                                            <h3 className="text-white text-xl font-black italic uppercase text-center leading-tight">{t('leadBook')}</h3>
+                                            <div className="mt-auto w-12 h-1 bg-orange rounded-full"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+
+                    <footer className="bg-deepNavy text-white pt-24 pb-12 border-t border-white/5 relative z-10">
+                        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                            <div className="space-y-8 text-left">
+                                <div className="flex items-center gap-4 cursor-pointer group" onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>
+                                    <div className="bg-white/5 rounded-xl text-orange flex items-center justify-center transition-transform group-hover:scale-105 shadow-lg" style={{ width: CONFIG_SITE.imagens?.logo_largura_footer || "56px", height: CONFIG_SITE.imagens?.logo_altura_footer || "56px" }}>
+                                        <SafeImage src={CONFIG_SITE.imagens?.logo} alt="Logo" className="w-2/3 h-2/3 object-contain" />
+                                    </div>
+                                    <span className="text-3xl font-black tracking-tighter uppercase italic text-left">
+                                        <span className="footer-shine-text-white">INTER</span><span className="logo-shine-text-orange">TRANK</span>
+                                    </span>
+                                </div>
+                                <div className="flex gap-4">
+                                    {['linkedin', 'instagram', 'facebook'].map(s => (
+                                        <a key={s} aria-label={`Visitar nosso perfil no ${s}`} href={CONFIG_SITE.redes_sociais[s]} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white/40 hover:bg-orange hover:text-navy transition-all shadow-lg active:scale-90"><Icon name={s} size={18} /></a>
+                                    ))}
+                                </div>
+                            </div>
+                            <div className="text-left">
+                                <h4 className="text-orange text-[10px] font-black uppercase mb-8 tracking-[0.4em] italic text-left">{t('footNav')}</h4>
+                                <ul className="space-y-4 text-xs font-bold text-white/30 text-left">
+                                    <li className="text-left"><button onClick={() => window.scrollTo({top:0, behavior:'smooth'})} className="hover:text-white transition-colors text-left">{t('nav')[0]}</button></li>
+                                    <li className="text-left"><button onClick={() => setIsGridGalleryOpen(true)} className="hover:text-white transition-colors text-left">{t('nav')[2]}</button></li>
+                                    <li className="text-left"><button onClick={() => setIsAppsOpen(true)} className="hover:text-white transition-colors text-left">{t('nav')[3]}</button></li>
+                                    <li className="text-left"><button onClick={() => openInfo('etica')} className="hover:text-white transition-colors text-left">Canal de Ética</button></li>
+                                </ul>
+                            </div>
+                            <div className="text-left">
+                                <h4 className="text-orange text-[10px] font-black uppercase mb-8 tracking-[0.4em] italic text-left">{t('footEmp')}</h4>
+                                <ul className="space-y-4 text-xs font-bold text-white/30 text-left">
+                                    <li className="text-left"><button onClick={() => openInfo('sobre')} className="hover:text-white transition-colors text-left">{t('nav')[4]}</button></li>
+                                    <li className="text-left"><button onClick={() => openInfo('trabalhe')} className="hover:text-white transition-colors text-left">Trabalhe Connosco</button></li>
+                                    <li className="text-left"><button onClick={() => openInfo('contato')} className="hover:text-white transition-colors text-left">{t('nav')[5]}</button></li>
+                                </ul>
+                            </div>
+                            <div className="text-left">
+                                <h4 className="text-orange text-[10px] font-black uppercase mb-8 tracking-[0.4em] italic text-left">{t('footLeg')}</h4>
+                                <ul className="space-y-4 text-xs font-bold text-white/30 text-left">
+                                    <li className="text-left"><button onClick={() => openInfo('privacidade')} className="hover:text-white transition-colors text-left">Privacidade</button></li>
+                                    <li className="text-left"><button onClick={() => openInfo('lgpd')} className="hover:text-white transition-colors text-left">LGPD</button></li>
+                                    <li className="text-left"><button onClick={() => openInfo('termos')} className="hover:text-white transition-colors text-left">Termos de Uso</button></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="flex flex-wrap justify-center gap-8 py-8 border-y border-white/5 my-8">
+                                <div className="flex items-center gap-3 text-white/40 hover:text-orange transition-colors cursor-default"><Icon name="shield-check" size={24} /><span className="text-[10px] font-bold uppercase tracking-widest">{t('footCrip')}</span></div>
+                                <div className="flex items-center gap-3 text-white/40 hover:text-orange transition-colors cursor-default"><Icon name="server" size={24} /><span className="text-[10px] font-bold uppercase tracking-widest">{t('footServ')}</span></div>
+                                <div className="flex items-center gap-3 text-white/40 hover:text-orange transition-colors cursor-default"><Icon name="check-circle" size={24} /><span className="text-[10px] font-bold uppercase tracking-widest">{t('footConf')}</span></div>
+                            </div>
+                        </div>
+
+                        <div className="text-center px-6 pb-20 md:pb-6">
+                            <div className="mb-6 space-y-2">
+                                <p className="text-[10px] font-black text-white/50 uppercase tracking-[0.2em] italic">Intertrank Tecnologia e Rastreamento LTDA</p>
+                                <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                                    <p className="text-[9px] font-bold text-white/20 uppercase tracking-[0.1em]">CNPJ: {CONFIG_SITE.empresa?.cnpj}</p>
+                                    <p className="text-[9px] font-bold text-white/20 uppercase tracking-[0.1em]">Inscrição Estadual: 61.895.102</p>
+                                    <p className="text-[9px] font-bold text-white/20 uppercase tracking-[0.1em]">Sistema De Monitoramento</p>
+                                </div>
+                            </div>
+                            <p className="text-[8px] font-black uppercase tracking-[0.6em] text-white/10 italic text-center">© {CONFIG_SITE.empresa?.ano_fundacao} INTERTRANK | Inteligência & Engenharia de Dados</p>
+                        </div>
+                    </footer>
+
+                    <button aria-label="Ver tabelas de planos" onClick={() => setIsPlanosOpen(true)} className="fixed bottom-24 md:bottom-6 right-6 z-[1050] bg-orange hover:bg-navy text-navy hover:text-white p-4 md:px-6 md:py-4 rounded-2xl md:rounded-3xl flex items-center gap-3 transition-all active:scale-95 group border border-orange/20 premium-glow-pulse">
+                        <Icon name="tag" size={22} className="group-hover:rotate-12 transition-transform" />
+                        <span className="hidden sm:block font-black uppercase tracking-widest text-[9px]">{t('floatPlans')}</span>
+                    </button>
+
+                    <a aria-label="Falar com Consultor pelo WhatsApp" href={getWhatsAppLink('wpNav')} target="_blank" rel="noopener noreferrer" className="fixed bottom-24 md:bottom-6 left-6 z-[1050] bg-[#25D366] text-white p-4 rounded-2xl md:rounded-3xl shadow-[0_10px_30px_-10px_rgba(37,211,102,0.8)] hover:scale-105 transition-all flex items-center gap-3 active:scale-95 group border border-[#25D366]/20">
+                        <span className="absolute w-full h-full rounded-2xl md:rounded-3xl bg-[#25D366] animate-ping opacity-40 group-hover:hidden"></span>
+                        <Icon name="whatsapp" size={24} className="relative z-10" />
+                        <span className="hidden sm:block font-black uppercase tracking-widest text-[9px] relative z-10">{t('floatWpp')}</span>
+                    </a>
+
+                    {!cookiesAccepted && (
+                        <div className="fixed bottom-4 left-4 right-4 md:left-auto md:bottom-6 md:right-6 md:w-[420px] bg-white dark:bg-[#0f1623] backdrop-blur-2xl border border-slate-200 dark:border-white/10 z-[5000] p-5 md:p-6 flex flex-col gap-4 rounded-[1.5rem] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)] animate-slide-up">
+                           <div className="flex items-start gap-4 text-left">
+                               <div className="w-10 h-10 bg-orange/10 dark:bg-orange/20 rounded-full flex items-center justify-center text-orange shrink-0 shadow-inner">
+                                   <Icon name="shield-check" size={20} />
+                               </div>
+                               <div className="space-y-1.5 flex-1">
+                                   <h4 className="text-navy dark:text-white font-black uppercase tracking-widest text-[11px]">{t('cookieTitle')}</h4>
+                                   <p className="text-slate-500 dark:text-white/60 text-xs font-medium leading-relaxed">
+                                       {t('cookieDesc')} <button onClick={() => openInfo('privacidade')} className="text-orange hover:text-navy dark:hover:text-white transition-colors underline font-bold">{t('cookieL')}</button>.
+                                   </p>
+                               </div>
+                           </div>
+                           <button onClick={acceptCookies} className="bg-orange text-navy px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest shadow-[0_5px_15px_rgba(245,130,32,0.3)] hover:bg-navy hover:text-white dark:hover:bg-white dark:hover:text-navy transition-all btn-shine w-full shrink-0">{t('cookieBtn')}</button>
+                        </div>
+                    )}
+
+                    <ModalOverlay isOpen={infoModal.isOpen} onClose={() => setInfoModal(p => ({...p, isOpen: false}))} title={infoModal.title} subtitle={infoModal.subtitle} icon={infoModal.icon}>
+                        {infoModal.content}
+                    </ModalOverlay>
+
+                    <ModalOverlay isOpen={isPlanosOpen} onClose={() => setIsPlanosOpen(false)} title={t('planosModalTitle')} subtitle={t('planosModalSub')} icon="award">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                            {(t('planos') || []).map((p, i) => (
+                                <div key={i} className={`p-6 md:p-8 rounded-[2.5rem] flex flex-col border transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(245,130,32,0.3)] ${p.premium ? 'bg-navy dark:bg-[#0a0f16] text-white border-orange border-2 premium-glow-pulse md:scale-105 z-10' : 'bg-slate-50 dark:bg-[#0f1623] border-slate-100 dark:border-white/5 shadow-sm hover:border-orange/40'} text-left`}>
+                                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-md mb-6 ${p.premium ? 'bg-orange text-navy shadow-[0_0_15px_rgba(245,130,32,0.5)]' : 'bg-white dark:bg-white/5 text-orange'}`}><Icon name={p.icon} size={24} /></div>
+                                    <h3 className="text-xl font-black mb-1 italic uppercase leading-none text-left dark:text-white">{p.name}</h3>
+                                    <div className={`text-[9px] font-bold uppercase tracking-widest mt-2 mb-4 text-left ${p.premium ? 'text-orange/80' : 'text-navy/40 dark:text-white/40'}`}>{t('planosAdesao')}: {p.ads}</div>
+                                    <div className="text-3xl font-black italic mb-8 leading-none text-left dark:text-white">{p.mensal}<span className="text-[10px] opacity-40 ml-1 text-left">/mês</span></div>
+                                    <ul className="space-y-3 mb-10 flex-grow text-left">
+                                        {(p.features || []).map((f, idx) => (<li key={idx} className="flex items-center gap-3 text-[9px] font-bold uppercase text-left dark:text-slate-300"><Icon name="check" size={14} className="text-orange" /> {f}</li>))}
+                                    </ul>
+                                    <a href={getWhatsAppLink('wpPlanos')} target="_blank" rel="noopener noreferrer" className={`w-full py-4 rounded-xl font-black text-[10px] uppercase tracking-widest text-center shadow-lg transition-all active:scale-95 text-center ${p.premium ? 'bg-orange text-navy hover:bg-white btn-shine' : 'bg-navy dark:bg-white text-white dark:text-navy hover:bg-orange dark:hover:bg-orange'}`}>{t('planosAssinar')}</a>
+                                </div>
+                            ))}
+                        </div>
+                    </ModalOverlay>
+
+                    <ModalOverlay isOpen={isGridGalleryOpen} onClose={() => setIsGridGalleryOpen(false)} title={t('galeriaTitle')} subtitle={t('galeriaSub')} icon="camera">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            {(t('galeriaItems') || []).map((item, i) => (
+                                <div key={i} onClick={() => setLightboxState({ isOpen: true, index: i })} className="group relative aspect-square rounded-[2rem] overflow-hidden cursor-pointer shadow-md border border-slate-100 dark:border-white/5">
+                                    <SafeImage src={CONFIG_SITE.galeria[i]?.type === 'image' ? CONFIG_SITE.galeria[i]?.url : CONFIG_SITE.galeria[i]?.thumb} alt={item.title} className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110" />
+                                    <div className="absolute inset-0 bg-navy/80 dark:bg-[#070b14]/80 opacity-0 gallery-overlay flex flex-col items-center justify-center p-5 text-center backdrop-blur-sm transition-opacity duration-300">
+                                        <div className="w-10 h-10 bg-orange rounded-xl flex items-center justify-center text-navy mb-3 group-hover:scale-110 transition-transform shadow-xl"><Icon name={CONFIG_SITE.galeria[i]?.type === 'image' ? 'maximize' : 'play'} size={20} /></div>
+                                        <h4 className="text-white text-base font-black uppercase italic tracking-tighter">{item.title}</h4>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </ModalOverlay>
+
+                    <ModalOverlay isOpen={isAppsOpen} onClose={() => setIsAppsOpen(false)} title={t('appsModalTitle')} subtitle={t('appsModalSub')} icon="smartphone">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            {(t('apps') || []).map((app, i) => (
+                                <div key={i} className="bg-slate-50 dark:bg-[#0a0f16] border border-slate-100 dark:border-white/5 rounded-[2.5rem] p-8 md:p-10 flex flex-col premium-glow-hover transition-all duration-500">
+                                    <div className="flex items-center gap-5 mb-8">
+                                        <div className="w-16 h-16 bg-navy text-orange rounded-2xl flex items-center justify-center shadow-lg"><Icon name={app.icon} size={32} /></div>
+                                        <div className="text-left">
+                                            <h3 className="text-navy dark:text-white text-2xl font-black italic uppercase leading-tight">{app.name}</h3>
+                                            <p className="text-orange text-[10px] font-bold uppercase tracking-[0.2em]">{app.tagline}</p>
+                                        </div>
+                                    </div>
+                                    <div className="space-y-6 flex-grow text-left">
+                                        <div>
+                                            <h4 className="text-navy dark:text-white font-black uppercase text-[10px] mb-3 tracking-widest italic border-l-4 border-orange pl-3">{t('appsSobre')}</h4>
+                                            <p className="text-slate-500 dark:text-slate-400 text-xs font-medium leading-relaxed">{app.desc}</p>
+                                        </div>
+                                        <div>
+                                            <h4 className="text-navy dark:text-white font-black uppercase text-[10px] mb-3 tracking-widest italic border-l-4 border-orange pl-3">{t('appsComo')}</h4>
+                                            <ul className="space-y-2">
+                                                {(app.usage || []).map((step, idx) => (
+                                                    <li key={idx} className="flex items-start gap-3 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                                                        <span className="shrink-0 w-4 h-4 bg-orange/10 dark:bg-orange/20 text-orange rounded-full flex items-center justify-center text-[9px]">{idx + 1}</span>{step}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4 mt-10">
+                                        <a href={app.ios} target="_blank" rel="noopener noreferrer" className="bg-navy dark:bg-white text-white dark:text-navy py-4 rounded-xl font-black text-[9px] uppercase tracking-widest text-center shadow-lg flex items-center justify-center gap-2 hover:bg-orange hover:text-navy transition-all active:scale-95"><Icon name="apple" size={16} /> App Store</a>
+                                        <a href={app.android} target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-[#0f1623] border-2 border-navy dark:border-white/10 text-navy dark:text-white py-4 rounded-xl font-black text-[9px] uppercase tracking-widest text-center shadow-lg flex items-center justify-center gap-2 hover:bg-navy dark:hover:bg-white/5 hover:text-white transition-all active:scale-95"><Icon name="play" size={14} className="fill-current" /> Play Store</a>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </ModalOverlay>
+
+                    {lightboxState.isOpen && (
+                        <div className="fixed inset-0 z-[3000] flex items-center justify-center p-4" onTouchStart={lightboxSwipe.onTouchStart} onTouchMove={lightboxSwipe.onTouchMove} onTouchEnd={lightboxSwipe.onTouchEnd}>
+                            <div className="absolute inset-0 bg-deepNavy/98 dark:bg-[#03060c]/98 backdrop-blur-2xl animate-fade-in" onClick={closeLightbox}></div>
+                            <button onClick={closeLightbox} aria-label="Fechar galeria" className="absolute top-6 right-6 text-white/50 hover:text-orange hover:bg-white/5 p-3 rounded-full z-[3100] transition-all active:scale-90"><Icon name="x" size={32} /></button>
+                            <button onClick={(e) => { e.stopPropagation(); prevMedia(); }} aria-label="Imagem anterior" className="hidden md:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/30 hover:text-orange p-4 md:p-6 z-[3100] transition-all hover:bg-white/5 rounded-full active:scale-95 group"><Icon name="chevron-left" size={48} className="group-hover:-translate-x-1 transition-transform" /></button>
+                            <button onClick={(e) => { e.stopPropagation(); nextMedia(); }} aria-label="Próxima imagem" className="hidden md:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/30 hover:text-orange p-4 md:p-6 z-[3100] transition-all hover:bg-white/5 rounded-full active:scale-95 group"><Icon name="chevron-right" size={48} className="group-hover:translate-x-1 transition-transform" /></button>
+
+                            <div className="w-full max-w-5xl flex flex-col items-center gap-8 relative z-[3050] animate-scale-in">
+                                <div className="relative w-full aspect-video rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden bg-black/40 shadow-[0_0_80px_rgba(0,0,0,0.5)] border border-white/5">
+                                    {CONFIG_SITE.galeria?.[lightboxState.index]?.type === 'image' ? (
+                                        <SafeImage key={CONFIG_SITE.galeria[lightboxState.index].url} src={CONFIG_SITE.galeria[lightboxState.index].url} alt="Lightbox" className="w-full h-full object-contain" />
+                                    ) : (
+                                        <iframe key={CONFIG_SITE.galeria?.[lightboxState.index]?.videoId} className="w-full h-full" src={`https://www.youtube.com/embed/${CONFIG_SITE.galeria?.[lightboxState.index]?.videoId}?autoplay=1`} frameBorder="0" allow="autoplay; encrypted-media" allowFullScreen></iframe>
+                                    )}
+                                </div>
+                                <div className="text-center px-4">
+                                    <span className="text-orange font-black uppercase text-[10px] tracking-[0.4em] mb-2 block">{lightboxState.index + 1} / {CONFIG_SITE.galeria?.length || 0}</span>
+                                    <h3 className="text-white text-3xl md:text-4xl font-black italic uppercase tracking-tighter leading-none">{t('galeriaItems')[lightboxState.index]?.title}</h3>
+                                    <p className="text-white/40 text-[11px] mt-3 font-bold uppercase tracking-[0.2em] max-w-md mx-auto">{t('galeriaItems')[lightboxState.index]?.desc}</p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    
+                    {telemetriaImgExpanded && (
+                        <div className="fixed inset-0 z-[4000] flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm animate-fade-in cursor-zoom-out" onClick={() => setTelemetriaImgExpanded(false)}>
+                            <div className="relative max-w-5xl w-full flex items-center justify-center">
+                                <img src={CONFIG_SITE.imagens?.videotelemetria_foto} alt="Videotelemetria Ampliada" className="w-full h-auto max-h-[90vh] object-contain rounded-2xl shadow-2xl cursor-default" onClick={(e) => e.stopPropagation()} />
+                                <button aria-label="Fechar imagem ampliada" onClick={(e) => { e.stopPropagation(); setTelemetriaImgExpanded(false); }} className="absolute -top-12 right-0 md:-right-12 md:top-0 text-white/50 hover:text-orange transition-colors p-2 cursor-pointer"><Icon name="x" size={32} /></button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
